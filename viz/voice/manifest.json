@@ -1,0 +1,205 @@
+{
+ "engine": "Kokoro-82M v1.0",
+ "lines": {
+  "task-1": {
+   "text": "This is LoopJS, a language model small enough to run inside a web browser. We asked it to add up the paid invoices for one region, using the table on this page.",
+   "spoken": "This is Loop JS, a language model small enough to run inside a web browser. We asked it to add up the paid invoices for one region, using the table on this page.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "task-1.mp3",
+   "seconds": 10.944
+  },
+  "task-2": {
+   "text": "The model has no mouse or keyboard. What it can do is write JavaScript, and the browser runs it.",
+   "spoken": "The model has no mouse or keyboard. What it can do is write Java Script, and the browser runs it.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "task-2.mp3",
+   "seconds": 6.208
+  },
+  "task-3": {
+   "text": "It writes that code one small piece at a time. The pieces are called tokens. Some are whole words, and some are only parts of words.",
+   "spoken": "It writes that code one small piece at a time. The pieces are called tokens. Some are whole words, and some are only parts of words.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "task-3.mp3",
+   "seconds": 8.32
+  },
+  "task-4": {
+   "text": "Let's freeze it right here, in the middle of a line. What should the next token be?",
+   "spoken": "Let's freeze it right here, in the middle of a line. What should the next token be?",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "task-4.mp3",
+   "seconds": 4.352
+  },
+  "function-1": {
+   "text": "You can think of the model as a function. The tokens so far go in. Out comes a score for every token it knows, all 40,960 of them. The highest score wins.",
+   "spoken": "You can think of the model as a function. The tokens so far go in. Out comes a score for every token it knows, all forty thousand, nine hundred and sixty of them. The highest score wins.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "function-1.mp3",
+   "seconds": 12.096
+  },
+  "function-2": {
+   "text": "The winner is added to the list, and the function runs again. From the outside, that's the whole program: a while loop.",
+   "spoken": "The winner is added to the list, and the function runs again. From the outside, that's the whole program: a while loop.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "function-2.mp3",
+   "seconds": 6.827
+  },
+  "function-3": {
+   "text": "So the interesting part is inside that function. Let's open it up.",
+   "spoken": "So the interesting part is inside that function. Let's open it up.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "function-3.mp3",
+   "seconds": 3.861
+  },
+  "inside-1": {
+   "text": "First, the latest token is turned into an array of 2,048 numbers. That's this ball. From now on, the model works on those numbers, not on text.",
+   "spoken": "First, the latest token is turned into an array of two thousand and forty eight numbers. That's this ball. From now on, the model works on those numbers, not on text.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "inside-1.mp3",
+   "seconds": 10.261
+  },
+  "inside-2": {
+   "text": "Around it stand 28 layers. Each layer is a function too. It takes the array, adjusts the numbers, and passes it on to the next layer.",
+   "spoken": "Around it stand 28 layers. Each layer is a function too. It takes the array, adjusts the numbers, and passes it on to the next layer.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "inside-2.mp3",
+   "seconds": 8.875
+  },
+  "inside-3": {
+   "text": "A layer can also look back at earlier tokens. Each dot is one of them. The lines show which ones got the most attention at this step, like table and querySelectorAll.",
+   "spoken": "A layer can also look back at earlier tokens. Each dot is one of them. The lines show which ones got the most attention at this step, like table and query selector all.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "inside-3.mp3",
+   "seconds": 10.837
+  },
+  "inside-4": {
+   "text": "It doesn't redo the work for those old tokens. Their results are cached, the same idea as memoization.",
+   "spoken": "It doesn't redo the work for those old tokens. Their results are cached, the same idea as memoization.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "inside-4.mp3",
+   "seconds": 6.635
+  },
+  "lap1-1": {
+   "text": "Now follow the array as it moves through the layers. After each one, we'll ask a question: if you had to answer right now, what would you write?",
+   "spoken": "Now follow the array as it moves through the layers. After each one, we'll ask a question: if you had to answer right now, what would you write?",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap1-1.mp3",
+   "seconds": 8.32
+  },
+  "lap1-2": {
+   "text": "In the early layers the guesses aren't useful. The numbers are still being worked on, so there's no real answer to read yet.",
+   "spoken": "In the early layers the guesses aren't useful. The numbers are still being worked on, so there's no real answer to read yet.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap1-2.mp3",
+   "seconds": 6.997
+  },
+  "lap1-3": {
+   "text": "Then the guesses start to look like CSS class names: dot rows, dot pages. Still wrong, but now it's the right kind of thing. It's writing a CSS selector, after all.",
+   "spoken": "Then the guesses start to look like CSS class names: dot rows, dot pages. Still wrong, but now it's the right kind of thing. It's writing a CSS selector, after all.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap1-3.mp3",
+   "seconds": 11.157
+  },
+  "lap1-4": {
+   "text": "At layer 22 it leans toward table. One layer later, tbody, the part of an HTML table that holds the data rows. That's the right idea.",
+   "spoken": "At layer 22 it leans toward table. One layer later, T body, the part of an HTML table that holds the data rows. That's the right idea.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap1-4.mp3",
+   "seconds": 10.176
+  },
+  "lap1-5": {
+   "text": "In the last three layers it settles on just the letter t. That's not a mistake. After a space, tbody is spelled with two tokens: t, then body.",
+   "spoken": "In the last three layers it settles on just the letter T. That's not a mistake. After a space, T body is spelled with two tokens: T, then body.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap1-5.mp3",
+   "seconds": 9.344
+  },
+  "lap2-1": {
+   "text": "Most language models would stop here and write the answer. LoopJS goes around again, through the same 28 layers.",
+   "spoken": "Most language models would stop here and write the answer. Loop JS goes around again, through the same 28 layers.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap2-1.mp3",
+   "seconds": 7.36
+  },
+  "lap2-2": {
+   "text": "It mixes the result of lap one with the array it started from, and uses that as the new input. It's code reuse: twice the computing, with no extra layers to download.",
+   "spoken": "It mixes the result of lap one with the array it started from, and uses that as the new input. It's code reuse: twice the computing, with no extra layers to download.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap2-2.mp3",
+   "seconds": 10.965
+  },
+  "lap2-3": {
+   "text": "Lap two takes its own route. Near the end it even considers closing the selector here, with no tbody at all.",
+   "spoken": "Lap two takes its own route. Near the end it even considers closing the selector here, with no T body at all.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap2-3.mp3",
+   "seconds": 6.805
+  },
+  "lap2-4": {
+   "text": "But in the final layer it comes back to t, the same answer as lap one.",
+   "spoken": "But in the final layer it comes back to T, the same answer as lap one.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap2-4.mp3",
+   "seconds": 4.309
+  },
+  "lap2-5": {
+   "text": "So was the second lap wasted? In this reply, both laps agreed on all 92 tokens. But in testing on examples it had never seen, lap two made slightly smaller errors than lap one.",
+   "spoken": "So was the second lap wasted? In this reply, both laps agreed on all 92 tokens. But in testing on examples it had never seen, lap two made slightly smaller errors than lap one.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "lap2-5.mp3",
+   "seconds": 12.032
+  },
+  "result-1": {
+   "text": "The model writes t. The while loop runs again, and it writes body. That small word matters. Without it, the code would also pick up the table's header row, which has no amount, and crash.",
+   "spoken": "The model writes T. The while loop runs again, and it writes body. That small word matters. Without it, the code would also pick up the table's header row, which has no amount, and crash.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "result-1.mp3",
+   "seconds": 11.541
+  },
+  "result-2": {
+   "text": "About fifty tokens later, this piece of code is finished, and the browser runs it.",
+   "spoken": "About fifty tokens later, this piece of code is finished, and the browser runs it.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "result-2.mp3",
+   "seconds": 4.672
+  },
+  "result-3": {
+   "text": "Two more rounds of writing, and it has the answer: two paid invoices, 695 dollars.",
+   "spoken": "Two more rounds of writing, and it has the answer: two paid invoices, 695 dollars.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "result-3.mp3",
+   "seconds": 6.187
+  },
+  "result-4": {
+   "text": "So that's a language model: a function that picks one token, inside a loop. LoopJS adds one more loop, inside the function. And that is how it chose one small word.",
+   "spoken": "So that's a language model: a function that picks one token, inside a loop. Loop JS adds one more loop, inside the function. And that is how it chose one small word.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "result-4.mp3",
+   "seconds": 10.923
+  }
+ }
+}

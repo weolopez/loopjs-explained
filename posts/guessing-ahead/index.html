@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI writes faster by guessing ahead</title><meta name="description" content="A simple text search guesses the next few words, and the model checks them all at once. It saves about a quarter of the work, with one catch.">
+<link rel="canonical" href="https://weolopez.github.io/loopjs-explained/posts/guessing-ahead/"><link rel="stylesheet" href="/loopjs-explained/style.css"><link rel="alternate" type="application/rss+xml" title="LoopJS, explained" href="/loopjs-explained/feed.xml">
+<meta property="og:title" content="How AI writes faster by guessing ahead"><meta property="og:description" content="A simple text search guesses the next few words, and the model checks them all at once. It saves about a quarter of the work, with one catch."><meta property="og:type" content="article"><meta property="og:url" content="https://weolopez.github.io/loopjs-explained/posts/guessing-ahead/"><meta property="og:image" content="https://weolopez.github.io/loopjs-explained/posts/guessing-ahead/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+</head><body><header class="site"><a href="/loopjs-explained/">LoopJS, explained</a><nav><a href="https://www.youtube.com/@weolopez">YouTube</a> <a href="/loopjs-explained/feed.xml">RSS</a></nav></header>
+<main><article><h1>How AI writes faster by guessing ahead</h1><p class="lead">A simple text search guesses the next few words, and the model checks them all at once. It saves about a quarter of the work, with one catch.</p><p class="date">December 22, 2026</p><p>An AI model writes one small piece at a time, and every piece costs a full run of the model. So we let something much simpler guess the next few pieces, and had the model check them all in one run.</p>
+<p>The short answer: across nine recorded replies, this cut the number of runs by about a quarter, and the text came out exactly the same. But we also found a case where the best-looking speedup was a sign that the model was stuck.</p>
+<iframe class="frame" src="https://www.youtube-nocookie.com/embed/Cn7gMAGqnXU" title="How AI writes faster by guessing ahead (video)" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<h2>Why writing is slow</h2>
+<p>The pieces are called <strong>tokens</strong>. For each one, the whole model runs once. We call that a <strong>pass</strong>. A reply of 92 tokens normally takes 92 passes.</p>
+<p>LoopJS is small, but it still has about one and a half billion numbers, and every pass has to read them all. Much of that time goes into fetching the numbers from memory. Once they are loaded, checking five tokens takes only a little longer than checking one.</p>
+<p>Your processor uses a similar trick, called <strong>branch prediction</strong>: guess what comes next, start early, and throw the work away if you were wrong.</p>
+<h2>Where the guesses come from</h2>
+<p>You can use a second, smaller AI to make the guesses. We used a text search. Take the last few tokens and look for them earlier in the reply, in the request, or in a short list of common phrases. If they appear, guess that the same words follow again.</p>
+<pre><code class="language-python">guess = search(last_few_tokens, reply + request + phrases)
+answers = model(tokens + guess)        # one pass
+
+for g, a in zip(guess, answers):
+    if g != a: break                   # stop at the first wrong guess
+    tokens.append(g)
+
+tokens.append(answers[number_right])   # one more, for free
+</code></pre>
+<h2>A guess that worked, and one that didn't</h2>
+<p>The model had just written <code>const rows</code>. The search found a match and suggested four more tokens. All four were right, and checking the last one also told the model what came after it. That made five tokens in one pass.</p>
+<figure><img src="right-3.jpg" alt="Four right guesses, plus one token the model adds itself: five tokens in one pass." width="1280" height="720" loading="lazy"><figcaption>Four right guesses, plus one token the model adds itself: five tokens in one pass.</figcaption></figure>
+
+<p>Later, the search suggested <code>.length</code>, because that had followed <code>rows</code> before. The model wanted <code>.slice</code>. The guess was thrown away and only the model's own token was kept.</p>
+<p>This is the key point: <strong>the search only suggests, and the model always decides.</strong> We recorded nine replies with and without guessing, and all nine were identical.</p>
+<h2>The results</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tokens written</th>
+<th>Passes</th>
+<th>Tokens per pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without guessing (all nine replies)</td>
+<td>1,042</td>
+<td>1,042</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>With guessing (all nine replies)</td>
+<td>1,042</td>
+<td>776</td>
+<td>1.34</td>
+</tr>
+<tr>
+<td>The reply in the video, with guessing</td>
+<td>92</td>
+<td>78</td>
+<td>1.18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Passes are not the same as time. How much faster it feels depends on your computer, so we don't claim a speedup in seconds here.</p>
+<h2>The catch</h2>
+<p>In another recording, the model wrote 229 tokens in just 59 passes. That is almost four tokens per pass, far better than anything in the table.</p>
+<p>It had failed the task. The model was stuck, writing almost the same broken code again, and repetition is very easy to guess.</p>
+<figure><img src="catch-2.jpg" alt="The run with the best numbers was the one where the model was repeating itself." width="1280" height="720" loading="lazy"><figcaption>The run with the best numbers was the one where the model was repeating itself.</figcaption></figure>
+
+<p>If we had only watched the speed, we would have called that our best run. A speed number needs a check of the answer next to it.</p>
+<h2>Try it yourself</h2>
+<p>Pause on a guess and step through it with the Back and Next buttons.</p>
+<div class="live" style="background-image:url(cover.jpg)"><button type="button" data-src="/loopjs-explained/lessons/guess-ahead/">Open the live 3D version</button></div>
+
+<h2>Research and credits</h2>
+<p>The general technique is called <strong>speculative decoding</strong>. Using a text search for the guesses is known as prompt lookup decoding.</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a>. Leviathan, Kalman and Matias, 2022.</li>
+<li><a href="https://github.com/apoorvumang/prompt-lookup-decoding">Prompt Lookup Decoding</a>. Apoorv Saxena, 2023.</li>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>. Yang et al., 2025.</li>
+</ul><p class="next">Next: <a href="/loopjs-explained/posts/testing-a-new-ai-paper/">We tested a new AI paper on a tiny model</a></p></article><script>document.querySelectorAll(".live button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="Live 3D lesson";f.allow="autoplay";b.replaceWith(f)})</script></main><footer>Written by Mauricio Lopez with help from an AI assistant. The numbers come from recordings of the model.</footer></body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We tested a new AI paper on a tiny model</title><meta name="description" content="A 2026 paper improves some AI models without training them again. We tried it on ours, it didn&#x27;t help, and we found a mistake in our own test.">
+<link rel="canonical" href="https://weolopez.github.io/loopjs-explained/posts/testing-a-new-ai-paper/"><link rel="stylesheet" href="/loopjs-explained/style.css"><link rel="alternate" type="application/rss+xml" title="LoopJS, explained" href="/loopjs-explained/feed.xml">
+<meta property="og:title" content="We tested a new AI paper on a tiny model"><meta property="og:description" content="A 2026 paper improves some AI models without training them again. We tried it on ours, it didn&#x27;t help, and we found a mistake in our own test."><meta property="og:type" content="article"><meta property="og:url" content="https://weolopez.github.io/loopjs-explained/posts/testing-a-new-ai-paper/"><meta property="og:image" content="https://weolopez.github.io/loopjs-explained/posts/testing-a-new-ai-paper/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+</head><body><header class="site"><a href="/loopjs-explained/">LoopJS, explained</a><nav><a href="https://www.youtube.com/@weolopez">YouTube</a> <a href="/loopjs-explained/feed.xml">RSS</a></nav></header>
+<main><article><h1>We tested a new AI paper on a tiny model</h1><p class="lead">A 2026 paper improves some AI models without training them again. We tried it on ours, it didn&#x27;t help, and we found a mistake in our own test.</p><p class="date">December 22, 2026</p><p>Our small model sometimes makes up functions that don't exist. In one run it wrote <code>row.cellAt(2)</code>, and JavaScript has no <code>cellAt</code>. We wanted fewer made-up names without training the model again. (That run used an early build of the model, compressed to 4 bits. We learned <a href="../compressing-an-ai-until-it-broke/">why that matters</a> later.)</p>
+<p>A 2026 paper called LoopCD describes a method that seemed made for us. We tried it on two tasks. <strong>It didn't help, and we also found that our first test had left out a step from the paper.</strong> Here is what we did and how much you should read into it.</p>
+<iframe class="frame" src="https://www.youtube-nocookie.com/embed/pIZlvLWZ8lw" title="We tested a new AI paper on a tiny model (video)" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<h2>The idea: two opinions</h2>
+<p>LoopJS runs the same 28 layers twice for every word. After each lap you can ask for a score for every possible next word, which gives you two opinions.</p>
+<p>In one real case, the model had written "Inspect the" and was choosing the next word:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Score after lap 1</th>
+<th>Score after lap 2</th>
+<th>Climb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td>23.6</td>
+<td>31.6</td>
+<td>+8.0</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>13.2</td>
+<td>30.5</td>
+<td>+17.3</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>table</code> wins both laps. But <code>grid</code> climbed much more.</p>
+<p>The paper's idea is that an early lap can settle on something too soon, so a word that climbs a lot deserves extra credit:</p>
+<pre><code class="language-python">boost = strength * (lap2 - lap1)
+word  = argmax(lap2 + boost)
+</code></pre>
+<figure><img src="trick-3.jpg" alt="With a strength of one quarter, grid gets a bigger boost and overtakes table." width="1280" height="720" loading="lazy"><figcaption>With a strength of one quarter, grid gets a bigger boost and overtakes table.</figcaption></figure>
+
+<h2>What happened</h2>
+<p>We looked at the first reply only, with a limit of 160 tokens.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Add up invoices</th>
+<th>Summarize a task list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No trick</td>
+<td>Code crashed</td>
+<td>Hit the length limit</td>
+</tr>
+<tr>
+<td>Gentle (0.25)</td>
+<td>Two words changed, then it stopped with no code</td>
+<td>Hit the length limit</td>
+</tr>
+<tr>
+<td>Strong (0.5)</td>
+<td>Right count, but the total was not a number</td>
+<td>Ran, but lost the item names</td>
+</tr>
+</tbody>
+</table></div>
+<p>The gentle setting is the interesting one. It overruled the model on only two words. But each word depends on the words before it, so the sentence drifted somewhere new, and the model ended its reply before writing any code.</p>
+<p>The strong setting looked promising until the last step. It read an amount label, <code>data-amount</code>, that isn't on the page. That is a made-up name, the very thing we were trying to prevent.</p>
+<h2>What we had missed</h2>
+<p>Reading the paper again, we found a step our first test had left out. The boost should only choose among words that lap two already finds likely, meaning at least a tenth as likely as its favorite.</p>
+<pre><code class="language-python">ok   = chance2 &gt;= 0.1 * max(chance2)
+word = argmax(lap2 + boost, only=ok)
+</code></pre>
+<p>We added it and ran everything again. Nothing important changed. <code>grid</code> had a 24% chance in lap two, so it passed the filter easily, and each reply ended the same way as before.</p>
+<h2>What this doesn't show</h2>
+<p><strong>It doesn't show that the paper is wrong.</strong> The authors tested models that make 4 and 32 laps, and report improvements on several benchmarks. Ours makes 2, so there is much less difference between an early opinion and a late one. That may be the reason, but we haven't tested it.</p>
+<p>Our test was also tiny: one model, two tasks, first replies only. Our strengths of 0.25 and 0.5 are about 0.2 and 0.33 on the paper's scale, and the paper used 0.1 to 0.3, so the strong setting was slightly outside its range.</p>
+<p>What we can say is that it didn't help here, so we didn't adopt it. The most useful habit we took away is simple: before you say a method failed, compare your code with the paper once more.</p>
+<h2>Try it yourself</h2>
+<p>Stop at the score bars and drag slowly to see <code>grid</code> overtake <code>table</code>.</p>
+<div class="live" style="background-image:url(cover.jpg)"><button type="button" data-src="/loopjs-explained/lessons/two-opinions/">Open the live 3D version</button></div>
+
+<h2>Research and credits</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2609.24196">LoopCD: Loop-wise Contrastive Decoding for Improving Reasoning in Looped Language Models</a>. Yu, So and Park, 2026.</li>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report (the model LoopJS is built from)</a>. Yang et al., 2025.</li>
+</ul><p class="next">Next: <a href="/loopjs-explained/posts/compressing-an-ai-until-it-broke/">We compressed an AI until it broke</a></p></article><script>document.querySelectorAll(".live button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="Live 3D lesson";f.allow="autoplay";b.replaceWith(f)})</script></main><footer>Written by Mauricio Lopez with help from an AI assistant. The numbers come from recordings of the model.</footer></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an AI writes one word of code</title><meta name="description" content="We froze a language model in the middle of a line and watched it choose what comes next, layer by layer.">
+<link rel="canonical" href="https://weolopez.github.io/loopjs-explained/posts/how-an-ai-writes-one-word/"><link rel="stylesheet" href="/loopjs-explained/style.css"><link rel="alternate" type="application/rss+xml" title="LoopJS, explained" href="/loopjs-explained/feed.xml">
+<meta property="og:title" content="How an AI writes one word of code"><meta property="og:description" content="We froze a language model in the middle of a line and watched it choose what comes next, layer by layer."><meta property="og:type" content="article"><meta property="og:url" content="https://weolopez.github.io/loopjs-explained/posts/how-an-ai-writes-one-word/"><meta property="og:image" content="https://weolopez.github.io/loopjs-explained/posts/how-an-ai-writes-one-word/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+</head><body><header class="site"><a href="/loopjs-explained/">LoopJS, explained</a><nav><a href="https://www.youtube.com/@weolopez">YouTube</a> <a href="/loopjs-explained/feed.xml">RSS</a></nav></header>
+<main><article><h1>How an AI writes one word of code</h1><p class="lead">We froze a language model in the middle of a line and watched it choose what comes next, layer by layer.</p><p class="date">December 22, 2026</p><p>We asked a small AI model to add up some invoices on a web page. It answered by writing JavaScript, and we recorded what happened inside it. This post is about one moment in that recording: the model has written most of a line, and it has to choose the next piece.</p>
+<p>The short answer: a language model is a function that scores every possible next piece, called inside a loop. The interesting part is what happens inside that function.</p>
+<iframe class="frame" src="https://www.youtube-nocookie.com/embed/IMSgEc_2Zo0" title="How an AI writes one word of code (video)" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<h2>From the outside, it is a while loop</h2>
+<p>The model writes in pieces called <strong>tokens</strong>. Some are whole words, some are parts of words. To choose the next one, it gives a score to every token it knows. LoopJS knows 40,960 of them. The highest score wins, the winner is added to the list, and the function runs again.</p>
+<pre><code class="language-python">while not done:
+    scores = model(tokens)
+    tokens.append(argmax(scores))
+</code></pre>
+<p>That is the whole program. In the moment we froze, the model had written this:</p>
+<pre><code class="language-js">const rows = Array.from(document.querySelectorAll(
+  'table[data-testid=&quot;invoices-grid&quot;]
+</code></pre>
+<p>A good next word is <code>tbody</code>, the part of an HTML table that holds the data rows.</p>
+<h2>Inside the function</h2>
+<p>The latest token becomes an array of 2,048 numbers. That array passes through 28 layers. Each layer is a function that adjusts the numbers and hands them on. A layer can also look back at earlier tokens, and their results are cached, which is the same idea as memoization.</p>
+<p>After each layer, we asked: if you had to answer now, what would you write?</p>
+<figure><img src="lap1-4.jpg" alt="Each layer adjusts the numbers. Late in the first lap, the leading guess turns into table, then tbody." width="1280" height="720" loading="lazy"><figcaption>Each layer adjusts the numbers. Late in the first lap, the leading guess turns into table, then tbody.</figcaption></figure>
+
+<ul>
+<li><strong>Early layers:</strong> nothing useful. The numbers are still being worked on.</li>
+<li><strong>Middle layers:</strong> guesses that look like CSS class names. They are wrong, but they are the right kind of thing for a CSS selector.</li>
+<li><strong>Layer 22:</strong> <code>table</code>. One layer later, <code>tbody</code>.</li>
+<li><strong>Last three layers:</strong> the letter <code>t</code>.</li>
+</ul>
+<p>That last step is not a mistake. After a space, this model spells <code>tbody</code> with two tokens, <code>t</code> and then <code>body</code>.</p>
+<h2>Then it goes around again</h2>
+<p>Most language models would stop here. LoopJS sends the result through the same 28 layers a second time. Think of it as code reuse: twice the computing, with no extra layers to download.</p>
+<figure><img src="lap2-1.jpg" alt="LoopJS mixes the result of lap one with the array it started from, and runs the same layers again." width="1280" height="720" loading="lazy"><figcaption>LoopJS mixes the result of lap one with the array it started from, and runs the same layers again.</figcaption></figure>
+
+<p>We expected a neat story here, where lap two catches the mistakes of lap one. <strong>The data did not show that.</strong> In this reply, both laps chose the same token all 92 times. On test examples the model had not seen in training, lap two made slightly smaller errors than lap one. So the second lap helps a little on average, and we can't point to a word it rescued here.</p>
+<h2>Why one small word matters</h2>
+<p>Without <code>tbody</code>, the code would also pick up the table's header row. That row has no amount, so the code would crash.</p>
+<p>The model did write <code>tbody tr</code>. Two more rounds of writing later, it had the right answer: two paid invoices, 695 dollars. In <a href="../compressing-an-ai-until-it-broke/">a later experiment</a>, we compressed the model too far and it lost this exact word.</p>
+<h2>Try it yourself</h2>
+<p>This is the same animation, running live. Pause it, drag the slider, or switch to Explore to look around.</p>
+<div class="live" style="background-image:url(cover.jpg)"><button type="button" data-src="/loopjs-explained/viz/">Open the live 3D version</button></div>
+
+<h2>What this can't show</h2>
+<p>The guess after each layer is an estimate, made by reading the unfinished numbers as if they were finished. It is a useful view, but it is not a thought the model had. The recording also used the full-size model, while the browser runs a compressed copy, so small differences are possible.</p>
+<h2>Research and credits</h2>
+<p>LoopJS is built on Qwen3-1.7B-Base by the Qwen team.</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>. Yang et al., 2025.</li>
+</ul><p class="next">Next: <a href="/loopjs-explained/posts/guessing-ahead/">How AI writes faster by guessing ahead</a></p></article><script>document.querySelectorAll(".live button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="Live 3D lesson";f.allow="autoplay";b.replaceWith(f)})</script></main><footer>Written by Mauricio Lopez with help from an AI assistant. The numbers come from recordings of the model.</footer></body></html>

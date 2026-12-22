@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We compressed an AI until it broke</title><meta name="description" content="We shrank a model from 3 GB to 1 GB. It lost two small words, reported zero dollars, and taught us what to protect.">
+<link rel="canonical" href="https://weolopez.github.io/loopjs-explained/posts/compressing-an-ai-until-it-broke/"><link rel="stylesheet" href="/loopjs-explained/style.css"><link rel="alternate" type="application/rss+xml" title="LoopJS, explained" href="/loopjs-explained/feed.xml">
+<meta property="og:title" content="We compressed an AI until it broke"><meta property="og:description" content="We shrank a model from 3 GB to 1 GB. It lost two small words, reported zero dollars, and taught us what to protect."><meta property="og:type" content="article"><meta property="og:url" content="https://weolopez.github.io/loopjs-explained/posts/compressing-an-ai-until-it-broke/"><meta property="og:image" content="https://weolopez.github.io/loopjs-explained/posts/compressing-an-ai-until-it-broke/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+</head><body><header class="site"><a href="/loopjs-explained/">LoopJS, explained</a><nav><a href="https://www.youtube.com/@weolopez">YouTube</a> <a href="/loopjs-explained/feed.xml">RSS</a></nav></header>
+<main><article><h1>We compressed an AI until it broke</h1><p class="lead">We shrank a model from 3 GB to 1 GB. It lost two small words, reported zero dollars, and taught us what to protect.</p><p class="date">December 22, 2026</p><p>Our model runs inside a web browser, so people have to download it. At full size that is 3 GB. We wanted about 1 GB.</p>
+<p>We got there, and the model then failed all three of our tasks. A slightly bigger version passed two of them. <strong>The surprise came when we checked why:</strong> the explanation we had believed was only partly right.</p>
+<iframe class="frame" src="https://www.youtube-nocookie.com/embed/yUl6-lGWCNU" title="We compressed an AI until it broke (video)" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<h2>Compression by rounding</h2>
+<p>A model is mostly a long list of numbers. Ours has about 1.5 billion, stored in 16 bits each. The simplest way to shrink it is to round every number to fewer bits. This is called <strong>quantization</strong>.</p>
+<p>Four bits can only count from 0 to 15. So we take 32 numbers at a time, pick a step size that fits that group, and store each number as one of 16 levels.</p>
+<pre><code class="language-python">for group in chunks(numbers, 32):
+    step   = spread(group) / 15
+    levels = round(group / step)
+    save(levels, step)
+</code></pre>
+<figure><img src="round-4.jpg" alt="Thirty-two real numbers from the model, each moved to the nearest of 16 levels." width="1280" height="720" loading="lazy"><figcaption>Thirty-two real numbers from the model, each moved to the nearest of 16 levels.</figcaption></figure>
+
+<p>Every number comes back slightly wrong. With 8 bits there are 256 levels. For the group in the picture, that makes the average error about 14 times smaller, and the numbers take twice the space.</p>
+<h2>Two missing words</h2>
+<p>One task is to add up the paid invoices in a table. The full-size model starts by finding the rows:</p>
+<pre><code class="language-js">const rows = Array.from(document.querySelectorAll(
+  'table[data-testid=&quot;invoices-grid&quot;] tbody tr'
+));
+</code></pre>
+<p>A 4-bit version wrote this:</p>
+<pre><code class="language-js">const rows = Array.from(document.querySelectorAll(
+  'table[data-testid=&quot;invoices-grid&quot;]'
+));
+</code></pre>
+<p><code>tbody tr</code> is gone, so the code finds the table instead of the rows inside it. Nothing crashed. The model reported <strong>0 invoices and $0</strong>. The right answer is 2 invoices and $695.</p>
+<figure><img src="broke-7.jpg" alt="The same choice, before and after. Both versions are almost certain, and they disagree." width="1280" height="720" loading="lazy"><figcaption>The same choice, before and after. Both versions are almost certain, and they disagree.</figcaption></figure>
+
+<p>The confidence is the striking part. At that point, the full-size model was more than 99% sure of <code>tbody</code>. The compressed one was more than 99% sure the line should end.</p>
+<h2>The fix, and what we got wrong about it</h2>
+<p>Next we kept 8 bits for the <strong>attention</strong> layers, the parts that let each word look back at earlier words. The missing words came back.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Size</th>
+<th>Add up invoices</th>
+<th>Summarize a task list</th>
+<th>Fix a small bug</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 4-bit</td>
+<td>0.97 GB</td>
+<td>failed</td>
+<td>failed</td>
+<td>failed</td>
+</tr>
+<tr>
+<td>All 4-bit, rounded another way</td>
+<td>0.99 GB</td>
+<td>failed</td>
+<td>failed</td>
+<td>failed</td>
+</tr>
+<tr>
+<td>8-bit attention</td>
+<td>1.14 GB</td>
+<td><strong>passed</strong></td>
+<td>failed</td>
+<td><strong>passed</strong></td>
+</tr>
+<tr>
+<td>Same bits, later build</td>
+<td>1.14 GB</td>
+<td>failed</td>
+<td>failed</td>
+<td><strong>passed</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>It would be easy to stop there and say that attention is the sensitive part. So while making the video we ran a check we should have run at the start: we gave the extra bits to the <em>other</em> layers instead, and left attention at 4.</p>
+<p><strong>That fixed the line too.</strong> Attention isn't special here. It is just cheaper. It holds about a quarter of the numbers, and the other layers hold three times as many, so protecting them costs three times as much space.</p>
+<figure><img src="catch-2.jpg" alt="Giving the extra bits to the other layers also worked, at three times the cost." width="1280" height="720" loading="lazy"><figcaption>Giving the extra bits to the other layers also worked, at three times the cost.</figcaption></figure>
+
+<h2>What this can't show</h2>
+<ul>
+<li><strong>The test is tiny.</strong> It has three tasks, run once per version. The last row in the table uses the same number of bits as the one above it and passed one task fewer. It got the right total, then wrote it in the wrong format.</li>
+<li><strong>Some checks covered only the first reply.</strong> We ran the full-size model and the swapped version just far enough to see that line of code, not through the whole task.</li>
+<li><strong>We used plain rounding.</strong> The papers below do something smarter, and lose less. AWQ reports that protecting just 1% of the most important numbers can greatly reduce the error.</li>
+<li><strong>Not everything went to 4 bits.</strong> The part that turns the model's work into words kept 8 bits in every small version.</li>
+</ul>
+<p>If you compress something, don't only ask how small it gets. Ask what it forgets, and test the thing you actually need it to do.</p>
+<h2>Try it yourself</h2>
+<div class="live" style="background-image:url(cover.jpg)"><button type="button" data-src="/loopjs-explained/lessons/squeeze/">Open the live 3D version</button></div>
+
+<h2>Research and credits</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>. Yang et al., 2025.</li>
+<li><a href="https://arxiv.org/abs/2306.00978">AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration</a>. Lin et al., 2023.</li>
+<li><a href="https://arxiv.org/abs/2210.17323">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a>. Frantar et al., 2022.</li>
+</ul><p class="next">Next: <a href="/loopjs-explained/posts/how-an-ai-writes-one-word/">How an AI writes one word of code</a></p></article><script>document.querySelectorAll(".live button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="Live 3D lesson";f.allow="autoplay";b.replaceWith(f)})</script></main><footer>Written by Mauricio Lopez with help from an AI assistant. The numbers come from recordings of the model.</footer></body></html>

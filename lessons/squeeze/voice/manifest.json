@@ -1,0 +1,197 @@
+{
+ "engine": "Kokoro-82M v1.0",
+ "lines": {
+  "size-1": {
+   "text": "Our small language model is mostly a list of numbers. About one and a half billion of them.",
+   "spoken": "Our small language model is mostly a list of numbers. About one and a half billion of them.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "size-1.mp3",
+   "seconds": 5.397
+  },
+  "size-2": {
+   "text": "At full size, they take three gigabytes. That is a lot to download for a web page.",
+   "spoken": "At full size, they take three gigabytes. That is a lot to download for a web page.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "size-2.mp3",
+   "seconds": 5.035
+  },
+  "size-3": {
+   "text": "So here is the goal. Shrink the model to about one gigabyte, and have it still do its job.",
+   "spoken": "So here is the goal. Shrink the model to about one gigabyte, and have it still do its job.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "size-3.mp3",
+   "seconds": 5.376
+  },
+  "round-1": {
+   "text": "The idea is rounding. Each number uses sixteen bits. We want to use only four.",
+   "spoken": "The idea is rounding. Each number uses sixteen bits. We want to use only four.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "round-1.mp3",
+   "seconds": 5.205
+  },
+  "round-2": {
+   "text": "Four bits can only count from zero to fifteen. So every number has to move to the nearest of sixteen levels.",
+   "spoken": "Four bits can only count from zero to fifteen. So every number has to move to the nearest of sixteen levels.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "round-2.mp3",
+   "seconds": 6.549
+  },
+  "round-3": {
+   "text": "We do this for thirty two numbers at a time. Each group also keeps its own step size, so we can turn levels back into numbers.",
+   "spoken": "We do this for thirty two numbers at a time. Each group also keeps its own step size, so we can turn levels back into numbers.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "round-3.mp3",
+   "seconds": 7.872
+  },
+  "round-4": {
+   "text": "The numbers that come back are close, but not exact. Every one of them can be a little bit wrong.",
+   "spoken": "The numbers that come back are close, but not exact. Every one of them can be a little bit wrong.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "round-4.mp3",
+   "seconds": 5.291
+  },
+  "round-5": {
+   "text": "With eight bits, there are two hundred fifty six levels. The errors get much smaller, but the file gets bigger.",
+   "spoken": "With eight bits, there are two hundred fifty six levels. The errors get much smaller, but the file gets bigger.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "round-5.mp3",
+   "seconds": 6.293
+  },
+  "broke-1": {
+   "text": "First, we squeezed almost everything to four bits. The model went from three gigabytes to about one.",
+   "spoken": "First, we squeezed almost everything to four bits. The model went from three gigabytes to about one.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "broke-1.mp3",
+   "seconds": 6.016
+  },
+  "broke-2": {
+   "text": "Then we gave it three small tasks. It failed all three. We tried a second way of rounding, and it failed all three again.",
+   "spoken": "Then we gave it three small tasks. It failed all three. We tried a second way of rounding, and it failed all three again.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "broke-2.mp3",
+   "seconds": 7.232
+  },
+  "broke-3": {
+   "text": "Here is one of those tasks. Add up the paid invoices for one region.",
+   "spoken": "Here is one of those tasks. Add up the paid invoices for one region.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "broke-3.mp3",
+   "seconds": 4.373
+  },
+  "broke-4": {
+   "text": "At full size, the model starts by finding the rows of the table. The important part is at the end: tbody tr.",
+   "spoken": "At full size, the model starts by finding the rows of the table. The important part is at the end: T body, T R.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "broke-4.mp3",
+   "seconds": 7.488
+  },
+  "broke-5": {
+   "text": "The four bit model writes almost the same line. But that last part is missing.",
+   "spoken": "The four bit model writes almost the same line. But that last part is missing.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "broke-5.mp3",
+   "seconds": 4.608
+  },
+  "broke-6": {
+   "text": "So it finds the table, but not the rows inside. It reports zero invoices and zero dollars. The right answer is six hundred ninety five.",
+   "spoken": "So it finds the table, but not the rows inside. It reports zero invoices and zero dollars. The right answer is six hundred ninety five.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "broke-6.mp3",
+   "seconds": 9.003
+  },
+  "broke-7": {
+   "text": "Look at that one choice. At full size, the model is almost certain that tbody comes next. After squeezing, it is almost certain that the line should stop.",
+   "spoken": "Look at that one choice. At full size, the model is almost certain that T body comes next. After squeezing, it is almost certain that the line should stop.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "broke-7.mp3",
+   "seconds": 9.6
+  },
+  "fix-1": {
+   "text": "Some numbers matter more than others. A research paper called AWQ found that protecting just one percent of them can greatly reduce the error.",
+   "spoken": "Some numbers matter more than others. A research paper called A W Q found that protecting just one percent of them can greatly reduce the error.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fix-1.mp3",
+   "seconds": 9.365
+  },
+  "fix-2": {
+   "text": "We tried something simpler. We gave eight bits to the attention layers, the parts that let each word look back at earlier words. They hold about a quarter of the numbers.",
+   "spoken": "We tried something simpler. We gave eight bits to the attention layers, the parts that let each word look back at earlier words. They hold about a quarter of the numbers.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fix-2.mp3",
+   "seconds": 9.728
+  },
+  "fix-3": {
+   "text": "The file grew to one point one four gigabytes. And the missing part came back.",
+   "spoken": "The file grew to one point one four gigabytes. And the missing part came back.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fix-3.mp3",
+   "seconds": 4.48
+  },
+  "fix-4": {
+   "text": "This version passed two of the three tasks.",
+   "spoken": "This version passed two of the three tasks.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fix-4.mp3",
+   "seconds": 2.24
+  },
+  "catch-1": {
+   "text": "So, is attention the special part? To check, we gave the extra bits to the other layers instead. That fixed the line too.",
+   "spoken": "So, is attention the special part? To check, we gave the extra bits to the other layers instead. That fixed the line too.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "catch-1.mp3",
+   "seconds": 7.488
+  },
+  "catch-2": {
+   "text": "But those layers hold three times as many numbers, so the fix costs three times as much space. Attention was not magic. It was just cheaper.",
+   "spoken": "But those layers hold three times as many numbers, so the fix costs three times as much space. Attention was not magic. It was just cheaper.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "catch-2.mp3",
+   "seconds": 9.131
+  },
+  "catch-3": {
+   "text": "And one more warning. A later build, with the same number of bits, passed only one task. Three tasks is a very small test.",
+   "spoken": "And one more warning. A later build, with the same number of bits, passed only one task. Three tasks is a very small test.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "catch-3.mp3",
+   "seconds": 8.0
+  },
+  "learn-1": {
+   "text": "This kind of rounding is called quantization. We used the plain version. Papers like GPTQ use smarter rounding, and lose less.",
+   "spoken": "This kind of rounding is called quantization. We used the plain version. Papers like G P T Q use smarter rounding, and lose less.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-1.mp3",
+   "seconds": 8.597
+  },
+  "learn-2": {
+   "text": "So when you compress something, do not only ask how small it gets. Ask what it forgets. The papers are here, and in the description.",
+   "spoken": "So when you compress something, do not only ask how small it gets. Ask what it forgets. The papers are here, and in the description.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-2.mp3",
+   "seconds": 7.723
+  }
+ }
+}

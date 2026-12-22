@@ -1,0 +1,157 @@
+{
+ "engine": "Kokoro-82M v1.0",
+ "lines": {
+  "slow-1": {
+   "text": "When an AI model writes, it writes one small piece at a time. The pieces are called tokens. This one is writing JavaScript.",
+   "spoken": "When an AI model writes, it writes one small piece at a time. The pieces are called tokens. This one is writing Java Script.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "slow-1.mp3",
+   "seconds": 8.299
+  },
+  "slow-2": {
+   "text": "For every token, the whole model runs once. We'll call that a pass. So this reply, at 92 tokens, takes 92 passes.",
+   "spoken": "For every token, the whole model runs once. We'll call that a pass. So this reply, at 92 tokens, takes 92 passes.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "slow-2.mp3",
+   "seconds": 8.363
+  },
+  "slow-3": {
+   "text": "The model here is LoopJS, a small one that runs in a web browser. Even so, it has about one and a half billion numbers inside, and every pass has to read all of them.",
+   "spoken": "The model here is Loop JS, a small one that runs in a web browser. Even so, it has about one and a half billion numbers inside, and every pass has to read all of them.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "slow-3.mp3",
+   "seconds": 11.328
+  },
+  "slow-4": {
+   "text": "But here's a useful fact. A lot of that time goes into fetching the numbers from memory. Once they're loaded, checking five tokens takes only a little longer than checking one.",
+   "spoken": "But here's a useful fact. A lot of that time goes into fetching the numbers from memory. Once they're loaded, checking five tokens takes only a little longer than checking one.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "slow-4.mp3",
+   "seconds": 10.752
+  },
+  "idea-1": {
+   "text": "So what if something handed the model a few guesses, and the model only had to check them?",
+   "spoken": "So what if something handed the model a few guesses, and the model only had to check them?",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "idea-1.mp3",
+   "seconds": 4.907
+  },
+  "idea-2": {
+   "text": "Your processor already does something like this. It's called branch prediction. Guess what comes next, start the work early, and throw it away if you were wrong.",
+   "spoken": "Your processor already does something like this. It's called branch prediction. Guess what comes next, start the work early, and throw it away if you were wrong.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "idea-2.mp3",
+   "seconds": 9.387
+  },
+  "idea-3": {
+   "text": "Where do the guesses come from? Not from another AI. Just from a text search.",
+   "spoken": "Where do the guesses come from? Not from another AI. Just from a text search.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "idea-3.mp3",
+   "seconds": 4.459
+  },
+  "idea-4": {
+   "text": "Take the last few tokens. Do they appear earlier in the reply, in the request, or in a short list of common phrases? If so, guess that the same words come next.",
+   "spoken": "Take the last few tokens. Do they appear earlier in the reply, in the request, or in a short list of common phrases? If so, guess that the same words come next.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "idea-4.mp3",
+   "seconds": 10.389
+  },
+  "right-1": {
+   "text": "Let's watch a real one. The model has just written const rows. The search finds a match, and suggests the next four tokens.",
+   "spoken": "Let's watch a real one. The model has just written const rows. The search finds a match, and suggests the next four tokens.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "right-1.mp3",
+   "seconds": 7.744
+  },
+  "right-2": {
+   "text": "Now the model runs once, and checks all four together. At each position it asks: is this what I would have written?",
+   "spoken": "Now the model runs once, and checks all four together. At each position it asks: is this what I would have written?",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "right-2.mp3",
+   "seconds": 6.528
+  },
+  "right-3": {
+   "text": "All four are right. And checking the last one also tells the model what comes after it, so it gets a fifth token for free. Five tokens, in one pass.",
+   "spoken": "All four are right. And checking the last one also tells the model what comes after it, so it gets a fifth token for free. Five tokens, in one pass.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "right-3.mp3",
+   "seconds": 9.813
+  },
+  "wrong-1": {
+   "text": "It doesn't always work. This time the search suggests .length, because that's what came after rows earlier on.",
+   "spoken": "It doesn't always work. This time the search suggests dot length, because that's what came after rows earlier on.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "wrong-1.mp3",
+   "seconds": 6.507
+  },
+  "wrong-2": {
+   "text": "But the model wanted .slice. So the guesses are thrown away, and only the model's own token is kept. Nothing is lost except a little extra checking.",
+   "spoken": "But the model wanted dot slice. So the guesses are thrown away, and only the model's own token is kept. Nothing is lost except a little extra checking.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "wrong-2.mp3",
+   "seconds": 9.771
+  },
+  "wrong-3": {
+   "text": "That's the important part. The search only suggests. The model always decides. We recorded nine replies with guessing and without it, and all nine came out exactly the same.",
+   "spoken": "That's the important part. The search only suggests. The model always decides. We recorded nine replies with guessing and without it, and all nine came out exactly the same.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "wrong-3.mp3",
+   "seconds": 11.136
+  },
+  "race-1": {
+   "text": "Here's that whole reply, side by side. One token at a time, it takes 92 passes. With guessing, it takes 78.",
+   "spoken": "Here's that whole reply, side by side. One token at a time, it takes 92 passes. With guessing, it takes 78.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "race-1.mp3",
+   "seconds": 8.192
+  },
+  "race-2": {
+   "text": "Across all nine replies, guessing needed 776 passes to write 1,042 tokens. That's about a quarter fewer.",
+   "spoken": "Across all nine replies, guessing needed 776 passes to write one thousand and forty two tokens. That's about a quarter fewer.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "race-2.mp3",
+   "seconds": 9.472
+  },
+  "catch-1": {
+   "text": "One warning, though. In a different recording, the model wrote 229 tokens in just 59 passes. That's almost four tokens per pass. It looks like a great result.",
+   "spoken": "One warning, though. In a different recording, the model wrote 229 tokens in just 59 passes. That's almost four tokens per pass. It looks like a great result.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "catch-1.mp3",
+   "seconds": 11.264
+  },
+  "catch-2": {
+   "text": "But it failed the task. The model was stuck, writing almost the same broken code it had just written. And repetition is very easy to guess.",
+   "spoken": "But it failed the task. The model was stuck, writing almost the same broken code it had just written. And repetition is very easy to guess.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "catch-2.mp3",
+   "seconds": 8.747
+  },
+  "catch-3": {
+   "text": "So fast and right are two different things. The trick itself is called speculative decoding. Guess cheaply, check carefully, and keep only what the model agrees with.",
+   "spoken": "So fast and right are two different things. The trick itself is called speculative decoding. Guess cheaply, check carefully, and keep only what the model agrees with.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "catch-3.mp3",
+   "seconds": 10.219
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "We tested a new AI paper on a tiny model",
+  "audience": "Undergraduate CS student. Knows functions, loops, arrays and caching. No machine learning.",
+  "wordsPerMinute": 145,
+  "pronounce": { "LoopJS": "Loop JS", "LoopCD": "Loop C D", "JavaScript": "Java Script", "695": "six hundred and ninety five" },
+  "references": {
+    "loopcd": { "short": "LoopCD", "title": "LoopCD: Loop-wise Contrastive Decoding for Improving Reasoning in Looped Language Models", "authors": "Yu, So and Park", "year": 2026, "url": "https://arxiv.org/abs/2609.24196" },
+    "qwen3": { "short": "Qwen3", "title": "Qwen3 Technical Report (the model LoopJS is built from)", "authors": "Yang et al.", "year": 2025, "url": "https://arxiv.org/abs/2505.09388" }
+  },
+  "codeBlocks": {
+    "normal": ["lap1 = run_layers(x)", "lap2 = run_layers(mix(x, lap1))", "", "word = argmax(scores(lap2))"],
+    "trick": ["# lap1, lap2: a score for every word", "", "boost = strength * (lap2 - lap1)", "word  = argmax(lap2 + boost)"],
+    "filter": ["boost = strength * (lap2 - lap1)", "", "# only words lap 2 finds likely", "ok = chance2 >= 0.1 * max(chance2)", "word = argmax(lap2 + boost, only=ok)"]
+  },
+  "lines": [
+    { "id": "goal-1", "chapter": "The goal", "text": "Can you make an AI model better without training it again? Just by changing how it picks each word?", "visual": "choose" },
+    { "id": "goal-2", "chapter": "The goal", "text": "A research paper from 2026 says yes, for one special kind of model. The method is called LoopCD. So we tried it on ours.", "visual": "laps", "cite": "loopcd" },
+    { "id": "goal-3", "chapter": "The goal", "text": "We had a clear goal. Our model writes JavaScript, and sometimes it uses functions that don't exist. We hoped this trick would stop that.", "visual": "bug" },
+
+    { "id": "laps-1", "chapter": "Two opinions", "text": "Our model is called LoopJS. For every word it writes, it runs the same 28 layers twice. That's lap one, and lap two.", "visual": "laps", "code": "normal", "highlight": [0, 1] },
+    { "id": "laps-2", "chapter": "Two opinions", "text": "After each lap, we can ask for a score for every possible word. So we get two opinions. Normally, only lap two counts.", "visual": "laps", "code": "normal", "highlight": [3] },
+    { "id": "laps-3", "chapter": "Two opinions", "text": "Here's a real example. The model has written, inspect the, and needs the next word. Lap one strongly prefers table. It gives grid a much lower score.", "visual": "duel", "at": 5, "from": 0, "to": 1 },
+    { "id": "laps-4", "chapter": "Two opinions", "text": "In lap two, both scores go up. But grid climbs much further, and almost catches table. Table still wins, just.", "visual": "duel", "at": 5, "from": 1, "to": 2 },
+
+    { "id": "trick-1", "chapter": "The trick", "text": "The paper's idea is that an early lap can be too sure, too soon. So look at how much each word improved between the laps, and reward the ones that climbed.", "visual": "duel", "at": 5, "from": 2, "to": 2, "climb": true, "cite": "loopcd" },
+    { "id": "trick-2", "chapter": "The trick", "text": "In code, it's a small change. Take the climb, multiply it by a strength, and add it to the score.", "visual": "duel", "at": 5, "from": 2, "to": 2, "climb": true, "code": "trick", "highlight": [2, 3] },
+    { "id": "trick-3", "chapter": "The trick", "text": "Here, a strength of one quarter is enough. Grid climbed more, so grid gets the bigger boost. And now grid wins.", "visual": "duel", "at": 5, "from": 2, "to": 3, "code": "trick", "highlight": [2, 3] },
+
+    { "id": "test-1", "chapter": "The result", "text": "Now the test. We ask for the paid invoices in one region. The right answer is 2 invoices, and 695 dollars. We look only at the model's first try.", "visual": "task" },
+    { "id": "test-2", "chapter": "The result", "text": "Without the trick, the model writes some code to look at the table. But the code crashes.", "visual": "reply", "run": 0 },
+    { "id": "test-3", "chapter": "The result", "text": "Now the gentle setting. Only two words are overruled. Table becomes grid, and confirm becomes count.", "visual": "words", "until": 11 },
+    { "id": "test-4", "chapter": "The result", "text": "But every word depends on the words before it. The sentence drifts somewhere new, and the model decides that it's finished. It never writes any code.", "visual": "words", "begin": 11 },
+    { "id": "test-5", "chapter": "The result", "text": "Next, a stronger setting. This time the code runs, and it counts 2 invoices. That's right! But the total comes out as not a number.", "visual": "reply", "run": 2 },
+    { "id": "test-6", "chapter": "The result", "text": "Why? It reads an amount label that isn't on the page. The model made something up, which is exactly the kind of mistake we wanted to fix.", "visual": "madeup" },
+
+    { "id": "miss-1", "chapter": "What we missed", "text": "Then we read the paper again, and found a step we'd left out. It only allows words that lap two already finds likely. Everything else is ignored.", "visual": "gate", "cite": "loopcd" },
+    { "id": "miss-2", "chapter": "What we missed", "text": "So we added it, and ran everything again. But grid was likely enough to pass. The gentle setting still stopped early, and the strong one still got the total wrong.", "visual": "gate", "code": "filter", "highlight": [3, 4] },
+    { "id": "miss-3", "chapter": "What we missed", "text": "So why did it work for the authors? Their models do 4 laps, and 32 laps. Ours does only 2. That may be too few to compare, but we haven't proved it.", "visual": "loops", "cite": "loopcd" },
+
+    { "id": "learn-1", "chapter": "What we learned", "text": "This was a tiny test. One model, and two tasks. It doesn't show that the paper is wrong. It shows that this trick isn't ready for our model.", "visual": "board" },
+    { "id": "learn-2", "chapter": "What we learned", "text": "And that's a useful result. We know what we wanted, what we tried, and what really happened. The next idea starts from there.", "visual": "board" },
+    { "id": "learn-3", "chapter": "What we learned", "text": "If you'd like to read the research, scan a code on the screen, or use the links in the description.", "visual": "blank", "sources": true, "hold": 6 }
+  ]
+}

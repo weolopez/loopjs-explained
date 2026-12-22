@@ -1,0 +1,181 @@
+{
+ "engine": "Kokoro-82M v1.0",
+ "lines": {
+  "goal-1": {
+   "text": "Can you make an AI model better without training it again? Just by changing how it picks each word?",
+   "spoken": "Can you make an AI model better without training it again? Just by changing how it picks each word?",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "goal-1.mp3",
+   "seconds": 5.781
+  },
+  "goal-2": {
+   "text": "A research paper from 2026 says yes, for one special kind of model. The method is called LoopCD. So we tried it on ours.",
+   "spoken": "A research paper from 2026 says yes, for one special kind of model. The method is called Loop C D. So we tried it on ours.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "goal-2.mp3",
+   "seconds": 9.301
+  },
+  "goal-3": {
+   "text": "We had a clear goal. Our model writes JavaScript, and sometimes it uses functions that don't exist. We hoped this trick would stop that.",
+   "spoken": "We had a clear goal. Our model writes Java Script, and sometimes it uses functions that don't exist. We hoped this trick would stop that.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "goal-3.mp3",
+   "seconds": 8.107
+  },
+  "laps-1": {
+   "text": "Our model is called LoopJS. For every word it writes, it runs the same 28 layers twice. That's lap one, and lap two.",
+   "spoken": "Our model is called Loop JS. For every word it writes, it runs the same 28 layers twice. That's lap one, and lap two.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "laps-1.mp3",
+   "seconds": 8.149
+  },
+  "laps-2": {
+   "text": "After each lap, we can ask for a score for every possible word. So we get two opinions. Normally, only lap two counts.",
+   "spoken": "After each lap, we can ask for a score for every possible word. So we get two opinions. Normally, only lap two counts.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "laps-2.mp3",
+   "seconds": 7.637
+  },
+  "laps-3": {
+   "text": "Here's a real example. The model has written, inspect the, and needs the next word. Lap one strongly prefers table. It gives grid a much lower score.",
+   "spoken": "Here's a real example. The model has written, inspect the, and needs the next word. Lap one strongly prefers table. It gives grid a much lower score.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "laps-3.mp3",
+   "seconds": 9.707
+  },
+  "laps-4": {
+   "text": "In lap two, both scores go up. But grid climbs much further, and almost catches table. Table still wins, just.",
+   "spoken": "In lap two, both scores go up. But grid climbs much further, and almost catches table. Table still wins, just.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "laps-4.mp3",
+   "seconds": 7.232
+  },
+  "trick-1": {
+   "text": "The paper's idea is that an early lap can be too sure, too soon. So look at how much each word improved between the laps, and reward the ones that climbed.",
+   "spoken": "The paper's idea is that an early lap can be too sure, too soon. So look at how much each word improved between the laps, and reward the ones that climbed.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "trick-1.mp3",
+   "seconds": 9.707
+  },
+  "trick-2": {
+   "text": "In code, it's a small change. Take the climb, multiply it by a strength, and add it to the score.",
+   "spoken": "In code, it's a small change. Take the climb, multiply it by a strength, and add it to the score.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "trick-2.mp3",
+   "seconds": 5.867
+  },
+  "trick-3": {
+   "text": "Here, a strength of one quarter is enough. Grid climbed more, so grid gets the bigger boost. And now grid wins.",
+   "spoken": "Here, a strength of one quarter is enough. Grid climbed more, so grid gets the bigger boost. And now grid wins.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "trick-3.mp3",
+   "seconds": 7.061
+  },
+  "test-1": {
+   "text": "Now the test. We ask for the paid invoices in one region. The right answer is 2 invoices, and 695 dollars. We look only at the model's first try.",
+   "spoken": "Now the test. We ask for the paid invoices in one region. The right answer is 2 invoices, and six hundred and ninety five dollars. We look only at the model's first try.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-1.mp3",
+   "seconds": 11.392
+  },
+  "test-2": {
+   "text": "Without the trick, the model writes some code to look at the table. But the code crashes.",
+   "spoken": "Without the trick, the model writes some code to look at the table. But the code crashes.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-2.mp3",
+   "seconds": 4.757
+  },
+  "test-3": {
+   "text": "Now the gentle setting. Only two words are overruled. Table becomes grid, and confirm becomes count.",
+   "spoken": "Now the gentle setting. Only two words are overruled. Table becomes grid, and confirm becomes count.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-3.mp3",
+   "seconds": 6.784
+  },
+  "test-4": {
+   "text": "But every word depends on the words before it. The sentence drifts somewhere new, and the model decides that it's finished. It never writes any code.",
+   "spoken": "But every word depends on the words before it. The sentence drifts somewhere new, and the model decides that it's finished. It never writes any code.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-4.mp3",
+   "seconds": 8.981
+  },
+  "test-5": {
+   "text": "Next, a stronger setting. This time the code runs, and it counts 2 invoices. That's right! But the total comes out as not a number.",
+   "spoken": "Next, a stronger setting. This time the code runs, and it counts 2 invoices. That's right! But the total comes out as not a number.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-5.mp3",
+   "seconds": 8.533
+  },
+  "test-6": {
+   "text": "Why? It reads an amount label that isn't on the page. The model made something up, which is exactly the kind of mistake we wanted to fix.",
+   "spoken": "Why? It reads an amount label that isn't on the page. The model made something up, which is exactly the kind of mistake we wanted to fix.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-6.mp3",
+   "seconds": 8.277
+  },
+  "miss-1": {
+   "text": "Then we read the paper again, and found a step we'd left out. It only allows words that lap two already finds likely. Everything else is ignored.",
+   "spoken": "Then we read the paper again, and found a step we'd left out. It only allows words that lap two already finds likely. Everything else is ignored.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "miss-1.mp3",
+   "seconds": 9.024
+  },
+  "miss-2": {
+   "text": "So we added it, and ran everything again. But grid was likely enough to pass. The gentle setting still stopped early, and the strong one still got the total wrong.",
+   "spoken": "So we added it, and ran everything again. But grid was likely enough to pass. The gentle setting still stopped early, and the strong one still got the total wrong.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "miss-2.mp3",
+   "seconds": 9.963
+  },
+  "miss-3": {
+   "text": "So why did it work for the authors? Their models do 4 laps, and 32 laps. Ours does only 2. That may be too few to compare, but we haven't proved it.",
+   "spoken": "So why did it work for the authors? Their models do 4 laps, and 32 laps. Ours does only 2. That may be too few to compare, but we haven't proved it.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "miss-3.mp3",
+   "seconds": 9.643
+  },
+  "learn-1": {
+   "text": "This was a tiny test. One model, and two tasks. It doesn't show that the paper is wrong. It shows that this trick isn't ready for our model.",
+   "spoken": "This was a tiny test. One model, and two tasks. It doesn't show that the paper is wrong. It shows that this trick isn't ready for our model.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-1.mp3",
+   "seconds": 8.747
+  },
+  "learn-2": {
+   "text": "And that's a useful result. We know what we wanted, what we tried, and what really happened. The next idea starts from there.",
+   "spoken": "And that's a useful result. We know what we wanted, what we tried, and what really happened. The next idea starts from there.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-2.mp3",
+   "seconds": 7.232
+  },
+  "learn-3": {
+   "text": "If you'd like to read the research, scan a code on the screen, or use the links in the description.",
+   "spoken": "If you'd like to read the research, scan a code on the screen, or use the links in the description.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-3.mp3",
+   "seconds": 5.376
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "How AI writes faster by guessing ahead",
+  "audience": "Undergraduate CS student. Knows functions, loops, arrays and caching. No machine learning.",
+  "wordsPerMinute": 145,
+  "pronounce": { "LoopJS": "Loop JS", "JavaScript": "Java Script", "1,042": "one thousand and forty two", ".length": "dot length", ".slice": "dot slice" },
+  "codeBlocks": {
+    "slow": ["while not done:", "    token = model(tokens)", "    tokens.append(token)"],
+    "search": ["def search(tokens):", "    tail = last_few(tokens)", "    for text in reply, request, phrases:", "        if tail in text:", "            return next_four(tail, text)", "    return []"],
+    "fast": ["while not done:", "    guesses = search(tokens)", "    checked = model(tokens + guesses)", "    n = count_matches(guesses, checked)", "    tokens += guesses[:n]", "    tokens += [checked[n]]"]
+  },
+  "lines": [
+    { "id": "slow-1", "chapter": "Why writing is slow", "text": "When an AI model writes, it writes one small piece at a time. The pieces are called tokens. This one is writing JavaScript.", "visual": "one", "tokens": [23, 27] },
+    { "id": "slow-2", "chapter": "Why writing is slow", "text": "For every token, the whole model runs once. We'll call that a pass. So this reply, at 92 tokens, takes 92 passes.", "visual": "one", "tokens": [27, 40], "code": "slow", "highlight": [0, 1, 2] },
+    { "id": "slow-3", "chapter": "Why writing is slow", "text": "The model here is LoopJS, a small one that runs in a web browser. Even so, it has about one and a half billion numbers inside, and every pass has to read all of them.", "visual": "stack", "blocks": 1, "code": "slow", "highlight": [1] },
+    { "id": "slow-4", "chapter": "Why writing is slow", "text": "But here's a useful fact. A lot of that time goes into fetching the numbers from memory. Once they're loaded, checking five tokens takes only a little longer than checking one.", "visual": "stack", "blocks": 5, "code": "slow", "highlight": [1] },
+
+    { "id": "idea-1", "chapter": "Guess first, check later", "text": "So what if something handed the model a few guesses, and the model only had to check them?", "visual": "guess", "at": 15, "span": [0, 1], "code": "fast", "highlight": [1, 2] },
+    { "id": "idea-2", "chapter": "Guess first, check later", "text": "Your processor already does something like this. It's called branch prediction. Guess what comes next, start the work early, and throw it away if you were wrong.", "visual": "guess", "at": 20, "span": [0, 1], "code": "fast", "highlight": [1, 2, 3] },
+    { "id": "idea-3", "chapter": "Guess first, check later", "text": "Where do the guesses come from? Not from another AI. Just from a text search.", "visual": "search", "code": "search", "highlight": [0] },
+    { "id": "idea-4", "chapter": "Guess first, check later", "text": "Take the last few tokens. Do they appear earlier in the reply, in the request, or in a short list of common phrases? If so, guess that the same words come next.", "visual": "search", "found": true, "code": "search", "highlight": [1, 2, 3, 4] },
+
+    { "id": "right-1", "chapter": "When the guess is right", "text": "Let's watch a real one. The model has just written const rows. The search finds a match, and suggests the next four tokens.", "visual": "guess", "at": 25, "span": [0, 0.3], "code": "fast", "highlight": [1] },
+    { "id": "right-2", "chapter": "When the guess is right", "text": "Now the model runs once, and checks all four together. At each position it asks: is this what I would have written?", "visual": "guess", "at": 25, "span": [0.3, 0.68], "code": "fast", "highlight": [2, 3] },
+    { "id": "right-3", "chapter": "When the guess is right", "text": "All four are right. And checking the last one also tells the model what comes after it, so it gets a fifth token for free. Five tokens, in one pass.", "visual": "guess", "at": 25, "span": [0.68, 1], "code": "fast", "highlight": [4, 5] },
+
+    { "id": "wrong-1", "chapter": "When the guess is wrong", "text": "It doesn't always work. This time the search suggests .length, because that's what came after rows earlier on.", "visual": "guess", "at": 55, "span": [0, 0.3], "code": "fast", "highlight": [1] },
+    { "id": "wrong-2", "chapter": "When the guess is wrong", "text": "But the model wanted .slice. So the guesses are thrown away, and only the model's own token is kept. Nothing is lost except a little extra checking.", "visual": "guess", "at": 55, "span": [0.3, 1], "code": "fast", "highlight": [3, 5] },
+    { "id": "wrong-3", "chapter": "When the guess is wrong", "text": "That's the important part. The search only suggests. The model always decides. We recorded nine replies with guessing and without it, and all nine came out exactly the same.", "visual": "guess", "at": 55, "span": [1, 1], "code": "fast", "highlight": [3, 4, 5] },
+
+    { "id": "race-1", "chapter": "Does it help?", "text": "Here's that whole reply, side by side. One token at a time, it takes 92 passes. With guessing, it takes 78.", "visual": "race" },
+    { "id": "race-2", "chapter": "Does it help?", "text": "Across all nine replies, guessing needed 776 passes to write 1,042 tokens. That's about a quarter fewer.", "visual": "bars", "bars": "all" },
+
+    { "id": "catch-1", "chapter": "The catch", "text": "One warning, though. In a different recording, the model wrote 229 tokens in just 59 passes. That's almost four tokens per pass. It looks like a great result.", "visual": "bars", "bars": "stuck" },
+    { "id": "catch-2", "chapter": "The catch", "text": "But it failed the task. The model was stuck, writing almost the same broken code it had just written. And repetition is very easy to guess.", "visual": "repeat" },
+    { "id": "catch-3", "chapter": "The catch", "text": "So fast and right are two different things. The trick itself is called speculative decoding. Guess cheaply, check carefully, and keep only what the model agrees with.", "visual": "guess", "at": 25, "span": [0, 1], "code": "fast", "highlight": [1, 2, 3, 4, 5] }
+  ]
+}

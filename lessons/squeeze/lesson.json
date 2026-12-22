@@ -1,0 +1,257 @@
+{
+  "title": "We compressed an AI until it broke",
+  "audience": "An undergraduate computer science student who knows functions, loops and arrays, and no machine learning",
+  "wordsPerMinute": 145,
+  "pronounce": {
+    "tbody tr": "T body, T R",
+    "tbody": "T body",
+    "AWQ": "A W Q",
+    "GPTQ": "G P T Q"
+  },
+  "references": {
+    "awq": {
+      "short": "AWQ",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "authors": "Lin et al.",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2306.00978"
+    },
+    "gptq": {
+      "short": "GPTQ",
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "authors": "Frantar et al.",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2210.17323"
+    }
+  },
+  "codeBlocks": {
+    "round": [
+      "bits = 4                 # was 16",
+      "for group in chunks(numbers, 32):",
+      "    step = spread(group) / 15",
+      "    levels = round(group / step)",
+      "    save(levels, step)",
+      "# later: number = level * step"
+    ]
+  },
+  "lines": [
+    {
+      "id": "size-1",
+      "chapter": "A model is a list of numbers",
+      "text": "Our small language model is mostly a list of numbers. About one and a half billion of them.",
+      "visual": "cloud"
+    },
+    {
+      "id": "size-2",
+      "chapter": "A model is a list of numbers",
+      "text": "At full size, they take three gigabytes. That is a lot to download for a web page.",
+      "visual": "sizes",
+      "show": [
+        "full"
+      ]
+    },
+    {
+      "id": "size-3",
+      "chapter": "A model is a list of numbers",
+      "text": "So here is the goal. Shrink the model to about one gigabyte, and have it still do its job.",
+      "visual": "sizes",
+      "show": [
+        "full"
+      ],
+      "goal": true
+    },
+    {
+      "id": "round-1",
+      "chapter": "Rounding",
+      "text": "The idea is rounding. Each number uses sixteen bits. We want to use only four.",
+      "visual": "ruler",
+      "bits": 4,
+      "code": "round",
+      "highlight": [
+        0
+      ],
+      "stay": true
+    },
+    {
+      "id": "round-2",
+      "chapter": "Rounding",
+      "text": "Four bits can only count from zero to fifteen. So every number has to move to the nearest of sixteen levels.",
+      "visual": "ruler",
+      "bits": 4,
+      "code": "round",
+      "highlight": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "round-3",
+      "chapter": "Rounding",
+      "text": "We do this for thirty two numbers at a time. Each group also keeps its own step size, so we can turn levels back into numbers.",
+      "visual": "ruler",
+      "bits": 4,
+      "settled": true,
+      "code": "round",
+      "highlight": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "round-4",
+      "chapter": "Rounding",
+      "text": "The numbers that come back are close, but not exact. Every one of them can be a little bit wrong.",
+      "visual": "ruler",
+      "bits": 4,
+      "settled": true,
+      "error": true,
+      "sway": true
+    },
+    {
+      "id": "round-5",
+      "chapter": "Rounding",
+      "text": "With eight bits, there are two hundred fifty six levels. The errors get much smaller, but the file gets bigger.",
+      "visual": "ruler",
+      "bits": 8,
+      "error": true
+    },
+    {
+      "id": "broke-1",
+      "chapter": "What broke",
+      "text": "First, we squeezed almost everything to four bits. The model went from three gigabytes to about one.",
+      "visual": "sizes",
+      "show": [
+        "full",
+        "all4"
+      ]
+    },
+    {
+      "id": "broke-2",
+      "chapter": "What broke",
+      "text": "Then we gave it three small tasks. It failed all three. We tried a second way of rounding, and it failed all three again.",
+      "visual": "board",
+      "rows": [
+        "all4",
+        "all4shifted"
+      ],
+      "all": true
+    },
+    {
+      "id": "broke-3",
+      "chapter": "What broke",
+      "text": "Here is one of those tasks. Add up the paid invoices for one region.",
+      "visual": "task"
+    },
+    {
+      "id": "broke-4",
+      "chapter": "What broke",
+      "text": "At full size, the model starts by finding the rows of the table. The important part is at the end: tbody tr.",
+      "visual": "line",
+      "runs": [
+        "full"
+      ]
+    },
+    {
+      "id": "broke-5",
+      "chapter": "What broke",
+      "text": "The four bit model writes almost the same line. But that last part is missing.",
+      "visual": "line",
+      "runs": [
+        "full",
+        "all4shifted"
+      ]
+    },
+    {
+      "id": "broke-6",
+      "chapter": "What broke",
+      "text": "So it finds the table, but not the rows inside. It reports zero invoices and zero dollars. The right answer is six hundred ninety five.",
+      "visual": "wrong"
+    },
+    {
+      "id": "broke-7",
+      "chapter": "What broke",
+      "text": "Look at that one choice. At full size, the model is almost certain that tbody comes next. After squeezing, it is almost certain that the line should stop.",
+      "visual": "chance"
+    },
+    {
+      "id": "fix-1",
+      "chapter": "The fix",
+      "text": "Some numbers matter more than others. A research paper called AWQ found that protecting just one percent of them can greatly reduce the error.",
+      "visual": "parts",
+      "cite": "awq"
+    },
+    {
+      "id": "fix-2",
+      "chapter": "The fix",
+      "text": "We tried something simpler. We gave eight bits to the attention layers, the parts that let each word look back at earlier words. They hold about a quarter of the numbers.",
+      "visual": "parts",
+      "eight": "attention"
+    },
+    {
+      "id": "fix-3",
+      "chapter": "The fix",
+      "text": "The file grew to one point one four gigabytes. And the missing part came back.",
+      "visual": "line",
+      "runs": [
+        "all4shifted",
+        "attn8"
+      ]
+    },
+    {
+      "id": "fix-4",
+      "chapter": "The fix",
+      "text": "This version passed two of the three tasks.",
+      "visual": "board",
+      "rows": [
+        "all4",
+        "all4shifted",
+        "attn8"
+      ]
+    },
+    {
+      "id": "catch-1",
+      "chapter": "The catch",
+      "text": "So, is attention the special part? To check, we gave the extra bits to the other layers instead. That fixed the line too.",
+      "visual": "parts",
+      "eight": "other"
+    },
+    {
+      "id": "catch-2",
+      "chapter": "The catch",
+      "text": "But those layers hold three times as many numbers, so the fix costs three times as much space. Attention was not magic. It was just cheaper.",
+      "visual": "parts",
+      "eight": "other",
+      "settled": true,
+      "cost": true
+    },
+    {
+      "id": "catch-3",
+      "chapter": "The catch",
+      "text": "And one more warning. A later build, with the same number of bits, passed only one task. Three tasks is a very small test.",
+      "visual": "board",
+      "rows": [
+        "all4",
+        "all4shifted",
+        "attn8",
+        "later"
+      ]
+    },
+    {
+      "id": "learn-1",
+      "chapter": "What we learned",
+      "text": "This kind of rounding is called quantization. We used the plain version. Papers like GPTQ use smarter rounding, and lose less.",
+      "visual": "ruler",
+      "bits": 4,
+      "settled": true,
+      "cite": "gptq"
+    },
+    {
+      "id": "learn-2",
+      "chapter": "What we learned",
+      "text": "So when you compress something, do not only ask how small it gets. Ask what it forgets. The papers are here, and in the description.",
+      "visual": "blank",
+      "sources": true,
+      "hold": 6
+    }
+  ]
+}
