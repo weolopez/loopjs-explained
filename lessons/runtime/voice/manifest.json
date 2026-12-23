@@ -1,0 +1,157 @@
+{
+ "engine": "Kokoro-82M v1.0",
+ "lines": {
+  "intro-1": {
+   "text": "This AI runs inside a web page. There is no server. Your own computer does all the work.",
+   "spoken": "This AI runs inside a web page. There is no server. Your own computer does all the work.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "intro-1.mp3",
+   "seconds": 5.931
+  },
+  "intro-2": {
+   "text": "So the download has to be small, and the writing has to be fast. But every shortcut can change the answers.",
+   "spoken": "So the download has to be small, and the writing has to be fast. But every shortcut can change the answers.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "intro-2.mp3",
+   "seconds": 6.421
+  },
+  "intro-3": {
+   "text": "We tested our shortcuts on the same thirty small tasks. Which ones make it smaller or faster, without losing answers?",
+   "spoken": "We tested our shortcuts on the same thirty small tasks. Which ones make it smaller or faster, without losing answers?",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "intro-3.mp3",
+   "seconds": 7.446
+  },
+  "small-1": {
+   "text": "First, size. The full model is three gigabytes. It passes thirteen of the thirty tasks.",
+   "spoken": "First, size. The full model is three gigabytes. It passes thirteen of the thirty tasks.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "small-1.mp3",
+   "seconds": 5.717
+  },
+  "small-2": {
+   "text": "Then we stored almost every number with four bits instead of sixteen. Now it is one gigabyte. And it passes one.",
+   "spoken": "Then we stored almost every number with four bits instead of sixteen. Now it is one gigabyte. And it passes one.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "small-2.mp3",
+   "seconds": 6.955
+  },
+  "small-3": {
+   "text": "So we gave some of the numbers eight bits. The file grew a little, and this version passes five.",
+   "spoken": "So we gave some of the numbers eight bits. The file grew a little, and this version passes five.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "small-3.mp3",
+   "seconds": 5.44
+  },
+  "small-4": {
+   "text": "So smaller was not free. One caution. The full model ran in a different program, not in the browser, so that comparison is rough.",
+   "spoken": "So smaller was not free. One caution. The full model ran in a different program, not in the browser, so that comparison is rough.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "small-4.mp3",
+   "seconds": 8.448
+  },
+  "steps-1": {
+   "text": "Next, speed. The model runs as a long list of small steps. Ours had more than fourteen thousand. And the whole list runs again for every token, which is a short piece of text.",
+   "spoken": "Next, speed. The model runs as a long list of small steps. Ours had more than fourteen thousand. And the whole list runs again for every token, which is a short piece of text.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "steps-1.mp3",
+   "seconds": 11.648
+  },
+  "steps-2": {
+   "text": "Handing a step to the graphics chip takes a moment, even if the step is tiny. One paper measured this in browsers, and found that these small delays were the main thing slowing AI models down.",
+   "spoken": "Handing a step to the graphics chip takes a moment, even if the step is tiny. One paper measured this in browsers, and found that these small delays were the main thing slowing AI models down.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "steps-2.mp3",
+   "seconds": 12.395
+  },
+  "steps-3": {
+   "text": "So we merged small steps into bigger ones. The numbers in the model stayed the same. But now there are only one thousand six hundred forty four steps.",
+   "spoken": "So we merged small steps into bigger ones. The numbers in the model stayed the same. But now there are only one thousand six hundred forty four steps.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "steps-3.mp3",
+   "seconds": 9.024
+  },
+  "steps-4": {
+   "text": "The old version wrote about six tokens a second. The new one writes about twenty five. That is four times faster.",
+   "spoken": "The old version wrote about six tokens a second. The new one writes about twenty five. That is four times faster.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "steps-4.mp3",
+   "seconds": 6.976
+  },
+  "steps-5": {
+   "text": "And the answers? Six of thirty before, seven after. The words are not always the same, probably because of tiny rounding differences. But it did not get worse.",
+   "spoken": "And the answers? Six of thirty before, seven after. The words are not always the same, probably because of tiny rounding differences. But it did not get worse.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "steps-5.mp3",
+   "seconds": 10.006
+  },
+  "guess-1": {
+   "text": "We also had an older trick. Guess the next few tokens, and let the model check all the guesses in one go. When the guesses are right, that saves time.",
+   "spoken": "We also had an older trick. Guess the next few tokens, and let the model check all the guesses in one go. When the guesses are right, that saves time.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "guess-1.mp3",
+   "seconds": 9.045
+  },
+  "guess-2": {
+   "text": "On the old version, it helped. Six tokens a second became eight.",
+   "spoken": "On the old version, it helped. Six tokens a second became eight.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "guess-2.mp3",
+   "seconds": 4.032
+  },
+  "guess-3": {
+   "text": "So we kept it. But on the new version, the same trick makes it slower. Twenty five becomes twenty.",
+   "spoken": "So we kept it. But on the new version, the same trick makes it slower. Twenty five becomes twenty.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "guess-3.mp3",
+   "seconds": 5.995
+  },
+  "guess-4": {
+   "text": "Why? Look at one run through the list. In the old version, most of the time went to the delays, so checking a few guesses was almost free. In the new version, the delays are mostly gone. Now a run with guesses takes almost twice as long.",
+   "spoken": "Why? Look at one run through the list. In the old version, most of the time went to the delays, so checking a few guesses was almost free. In the new version, the delays are mostly gone. Now a run with guesses takes almost twice as long.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "guess-4.mp3",
+   "seconds": 14.976
+  },
+  "guess-5": {
+   "text": "The trick itself is not bad. Another team built it right into the graphics chip's code, and reports big gains in the browser.",
+   "spoken": "The trick itself is not bad. Another team built it right into the graphics chip's code, and reports big gains in the browser.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "guess-5.mp3",
+   "seconds": 7.701
+  },
+  "learn-1": {
+   "text": "So merging steps was the clear winner. Shrinking cost us answers. And a good trick stopped being good, because something else had changed.",
+   "spoken": "So merging steps was the clear winner. Shrinking cost us answers. And a good trick stopped being good, because something else had changed.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-1.mp3",
+   "seconds": 8.171
+  },
+  "learn-2": {
+   "text": "So when you speed something up, go back and test your old tricks again. The papers are here, and in the description.",
+   "spoken": "So when you speed something up, go back and test your old tricks again. The papers are here, and in the description.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-2.mp3",
+   "seconds": 6.528
+  }
+ }
+}

@@ -1,0 +1,196 @@
+{
+  "title": "Same AI, four times faster",
+  "audience": "An undergraduate computer science student who knows functions, loops and arrays, and no machine learning",
+  "wordsPerMinute": 145,
+  "pronounce": {
+    "LoopJS": "Loop JS",
+    "WebGPU": "web G P U"
+  },
+  "references": {
+    "dispatch": {
+      "short": "Dispatch overhead",
+      "title": "Dispatch Overhead, Not Kernel Quality: The Performance Bottleneck in Single-Stream WebGPU LLM Inference",
+      "authors": "Maczan",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2608.08730"
+    },
+    "specgpu": {
+      "short": "Guessing in the browser",
+      "title": "GPU-Resident Speculative Decoding for In-Browser LLM Inference with WebGPU",
+      "authors": "Song et al.",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2610.39761"
+    }
+  },
+  "codeBlocks": {
+    "steps": [
+      "for step in model_steps:",
+      "    hand_to_gpu(step)   # small delay",
+      "    gpu.run(step)"
+    ]
+  },
+  "lines": [
+    {
+      "id": "intro-1",
+      "chapter": "Small and fast",
+      "text": "This AI runs inside a web page. There is no server. Your own computer does all the work.",
+      "visual": "window"
+    },
+    {
+      "id": "intro-2",
+      "chapter": "Small and fast",
+      "text": "So the download has to be small, and the writing has to be fast. But every shortcut can change the answers.",
+      "visual": "window",
+      "goals": true
+    },
+    {
+      "id": "intro-3",
+      "chapter": "Small and fast",
+      "text": "We tested our shortcuts on the same thirty small tasks. Which ones make it smaller or faster, without losing answers?",
+      "visual": "window",
+      "goals": true,
+      "ask": true
+    },
+    {
+      "id": "small-1",
+      "chapter": "Smaller",
+      "text": "First, size. The full model is three gigabytes. It passes thirteen of the thirty tasks.",
+      "visual": "sizes",
+      "show": [
+        "full"
+      ]
+    },
+    {
+      "id": "small-2",
+      "chapter": "Smaller",
+      "text": "Then we stored almost every number with four bits instead of sixteen. Now it is one gigabyte. And it passes one.",
+      "visual": "sizes",
+      "show": [
+        "full",
+        "all4"
+      ]
+    },
+    {
+      "id": "small-3",
+      "chapter": "Smaller",
+      "text": "So we gave some of the numbers eight bits. The file grew a little, and this version passes five.",
+      "visual": "sizes",
+      "show": [
+        "full",
+        "all4",
+        "attn8"
+      ]
+    },
+    {
+      "id": "small-4",
+      "chapter": "Smaller",
+      "text": "So smaller was not free. One caution. The full model ran in a different program, not in the browser, so that comparison is rough.",
+      "visual": "sizes",
+      "show": [
+        "full",
+        "all4",
+        "attn8"
+      ],
+      "settled": true
+    },
+    {
+      "id": "steps-1",
+      "chapter": "Fewer steps",
+      "text": "Next, speed. The model runs as a long list of small steps. Ours had more than fourteen thousand. And the whole list runs again for every token, which is a short piece of text.",
+      "visual": "steps",
+      "code": "steps",
+      "highlight": [
+        0
+      ]
+    },
+    {
+      "id": "steps-2",
+      "chapter": "Fewer steps",
+      "text": "Handing a step to the graphics chip takes a moment, even if the step is tiny. One paper measured this in browsers, and found that these small delays were the main thing slowing AI models down.",
+      "visual": "steps",
+      "settled": true,
+      "cite": "dispatch"
+    },
+    {
+      "id": "steps-3",
+      "chapter": "Fewer steps",
+      "text": "So we merged small steps into bigger ones. The numbers in the model stayed the same. But now there are only one thousand six hundred forty four steps.",
+      "visual": "steps",
+      "merge": true
+    },
+    {
+      "id": "steps-4",
+      "chapter": "Fewer steps",
+      "text": "The old version wrote about six tokens a second. The new one writes about twenty five. That is four times faster.",
+      "visual": "race",
+      "lanes": [
+        "unfused_no_drafts",
+        "no_drafts"
+      ]
+    },
+    {
+      "id": "steps-5",
+      "chapter": "Fewer steps",
+      "text": "And the answers? Six of thirty before, seven after. The words are not always the same, probably because of tiny rounding differences. But it did not get worse.",
+      "visual": "scores",
+      "rows": [
+        "unfused_no_drafts",
+        "no_drafts"
+      ]
+    },
+    {
+      "id": "guess-1",
+      "chapter": "A trick that turned",
+      "text": "We also had an older trick. Guess the next few tokens, and let the model check all the guesses in one go. When the guesses are right, that saves time.",
+      "visual": "guess"
+    },
+    {
+      "id": "guess-2",
+      "chapter": "A trick that turned",
+      "text": "On the old version, it helped. Six tokens a second became eight.",
+      "visual": "race",
+      "lanes": [
+        "unfused_no_drafts",
+        "unfused"
+      ]
+    },
+    {
+      "id": "guess-3",
+      "chapter": "A trick that turned",
+      "text": "So we kept it. But on the new version, the same trick makes it slower. Twenty five becomes twenty.",
+      "visual": "race",
+      "lanes": [
+        "no_drafts",
+        "control"
+      ]
+    },
+    {
+      "id": "guess-4",
+      "chapter": "A trick that turned",
+      "text": "Why? Look at one run through the list. In the old version, most of the time went to the delays, so checking a few guesses was almost free. In the new version, the delays are mostly gone. Now a run with guesses takes almost twice as long.",
+      "visual": "cost"
+    },
+    {
+      "id": "guess-5",
+      "chapter": "A trick that turned",
+      "text": "The trick itself is not bad. Another team built it right into the graphics chip's code, and reports big gains in the browser.",
+      "visual": "guess",
+      "settled": true,
+      "cite": "specgpu"
+    },
+    {
+      "id": "learn-1",
+      "chapter": "What we learned",
+      "text": "So merging steps was the clear winner. Shrinking cost us answers. And a good trick stopped being good, because something else had changed.",
+      "visual": "summary"
+    },
+    {
+      "id": "learn-2",
+      "chapter": "What we learned",
+      "text": "So when you speed something up, go back and test your old tricks again. The papers are here, and in the description.",
+      "visual": "blank",
+      "sources": true,
+      "hold": 6
+    }
+  ]
+}

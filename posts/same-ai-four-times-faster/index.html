@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same AI, four times faster</title><meta name="description" content="We tried three ways to make an AI smaller or faster in the browser. One worked, one cost us answers, and one good trick turned bad.">
+<link rel="canonical" href="https://weolopez.github.io/loopjs-explained/posts/same-ai-four-times-faster/"><link rel="stylesheet" href="/loopjs-explained/style.css"><link rel="alternate" type="application/rss+xml" title="LoopJS, explained" href="/loopjs-explained/feed.xml">
+<meta property="og:title" content="Same AI, four times faster"><meta property="og:description" content="We tried three ways to make an AI smaller or faster in the browser. One worked, one cost us answers, and one good trick turned bad."><meta property="og:type" content="article"><meta property="og:url" content="https://weolopez.github.io/loopjs-explained/posts/same-ai-four-times-faster/"><meta property="og:image" content="https://weolopez.github.io/loopjs-explained/posts/same-ai-four-times-faster/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+</head><body class=""><header class="site"><a href="/loopjs-explained/">LoopJS, explained</a><nav><a href="https://www.youtube.com/@weolopez">YouTube</a> <a href="/loopjs-explained/feed.xml">RSS</a></nav></header>
+<main><article><h1>Same AI, four times faster</h1><p class="lead">We tried three ways to make an AI smaller or faster in the browser. One worked, one cost us answers, and one good trick turned bad.</p><p class="date">December 22, 2026</p><p>LoopJS runs inside a web page, on the visitor's own computer. So it has to be a small download, and it has to write quickly. Every shortcut that helps can also change its answers.</p>
+<p>We tested our shortcuts on the same 30 small tasks. <strong>Merging the model's steps made it four times faster and didn't cost us any answers.</strong> Shrinking it did cost answers. And guessing ahead, which used to help, now slows it down.</p>
+<iframe class="frame" src="https://www.youtube-nocookie.com/embed/rrUutNmbJDM" title="Same AI, four times faster (video)" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<h2>The results</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Download</th>
+<th>Tokens a second</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full size, outside the browser</td>
+<td>3.0 GB</td>
+<td>not compared</td>
+<td>13 of 30</td>
+</tr>
+<tr>
+<td>4 bits per number</td>
+<td>1.0 GB</td>
+<td>not repeated</td>
+<td>1 of 30</td>
+</tr>
+<tr>
+<td>4 and 8 bits, old step list</td>
+<td>1.14 GB</td>
+<td>6.2</td>
+<td>6 of 30</td>
+</tr>
+<tr>
+<td>Old step list, with guessing</td>
+<td>1.14 GB</td>
+<td>8.2</td>
+<td>5 of 30</td>
+</tr>
+<tr>
+<td>Merged steps</td>
+<td>1.14 GB</td>
+<td>25.4</td>
+<td>7 of 30</td>
+</tr>
+<tr>
+<td>Merged steps, with guessing</td>
+<td>1.14 GB</td>
+<td>19.6</td>
+<td>7 of 30</td>
+</tr>
+</tbody>
+</table></div>
+<p>A token is a short piece of text. Speeds are the middle value of two or three runs on 8 of the tasks, on one Mac.</p>
+<h2>Merging steps</h2>
+<p>The model file is a list of operations: multiply these, add those, reshape this. Ours had 14,425, and the browser goes through the whole list for every token.</p>
+<pre><code class="language-python">for step in model_steps:
+    hand_to_gpu(step)   # small delay
+    gpu.run(step)
+</code></pre>
+<p>Handing work to the graphics chip has a cost, however small the job. A 2026 paper on WebGPU found that this overhead, not the calculations, was the main limit when a model writes for one user. In that paper, merging steps gave 53% more speed on an NVIDIA card. It did not test merging on Apple chips, where we ran ours.</p>
+<p>We replaced long chains of tiny operations with a few large ones, which left 1,644 steps. All 199 large blocks of numbers in the two files are identical. Speed went from 6.2 to 25.4 tokens a second, and loading dropped from about 9 seconds to under 2.</p>
+<figure><img src="steps-3.jpg" alt="After merging: 1,644 steps, down from 14,425." width="1280" height="720" loading="lazy"><figcaption>After merging: 1,644 steps, down from 14,425.</figcaption></figure>
+
+<p>The replies are not word for word the same. Tiny rounding differences probably tip some close choices. The scores were 6 and 7, which is no real difference on a test this small.</p>
+<h2>The trick that turned</h2>
+<p>In <a href="../guessing-ahead/">an earlier post</a>, we showed how a text search can guess the next few tokens so the model checks them all in one run. On the old version, that took us from 6.2 to 8.2 tokens a second. Our log called it a win, and we kept it when we merged the steps.</p>
+<p>It should have been tested again. Here is the time for one run through the list:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>No guesses</th>
+<th>With guesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Old</td>
+<td>161 ms</td>
+<td>179 ms</td>
+</tr>
+<tr>
+<td>Merged</td>
+<td>39 ms</td>
+<td>71 ms</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="guess-4.jpg" alt="On the old version, guesses were almost free. On the new one, they nearly double the time." width="1280" height="720" loading="lazy"><figcaption>On the old version, guesses were almost free. On the new one, they nearly double the time.</figcaption></figure>
+
+<p>Our best explanation is that the old version spent most of its time on overhead, so checking a few extra tokens cost almost nothing. With the overhead gone, the extra work shows. Guessing saves about 30% of the runs, but each run costs almost twice as much.</p>
+<p>Guessing also changed the text in 14 of 30 tasks, although in theory it shouldn't. The score stayed at 7. We don't know the cause yet, and rounding is our first suspect.</p>
+<p>Another team built guessing directly into the graphics chip's code and reports writing 3.5 to 8.6 times faster than a popular browser engine. So the idea is sound. Our version of it isn't good enough.</p>
+<h2>What this can't show</h2>
+<ul>
+<li>Thirty tasks, one run per version. A gap of one or two passes could be chance.</li>
+<li>The full-size model ran in a different program, so 13 against 7 is only a rough guide to what compression costs.</li>
+<li>One Mac. Other graphics chips have different overheads.</li>
+</ul>
+<h2>Try it</h2>
+<div class="live" style="background-image:url(cover.jpg)"><button type="button" data-src="/loopjs-explained/lessons/runtime/">Open the live 3D version</button></div>
+
+<p><a href="../compressing-an-ai-until-it-broke/">Compressing an AI until it broke</a> has more on the smaller versions.</p>
+<h2>Research</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2412.15803">WebLLM: A High-Performance In-Browser LLM Inference Engine</a>. Ruan et al., 2024.</li>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>. Yang et al., 2025.</li>
+<li><a href="https://arxiv.org/abs/2608.08730">Dispatch Overhead, Not Kernel Quality: The Performance Bottleneck in Single-Stream WebGPU LLM Inference</a>. Maczan, 2026.</li>
+<li><a href="https://arxiv.org/abs/2610.39761">GPU-Resident Speculative Decoding for In-Browser LLM Inference with WebGPU</a>. Song et al., 2026.</li>
+</ul><p class="next">Next: <a href="/loopjs-explained/posts/how-an-ai-writes-one-word/">How an AI writes one word of code</a></p></article><script>document.querySelectorAll(".live button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="Live 3D lesson";f.allow="autoplay";b.replaceWith(f)})</script></main><footer>Made by Mauricio Lopez with help from an AI assistant. The numbers come from recordings of the model.</footer></body></html>

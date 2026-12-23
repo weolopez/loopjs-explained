@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson</title>
+<link rel="stylesheet" href="/loopjs-explained/viz/styles.css" />
+<link rel="stylesheet" href="/loopjs-explained/lessons/shared/cards.css" />
+<script type="importmap">{ "imports": { "three": "/loopjs-explained/vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<script type="module">
+import { startLesson } from "/loopjs-explained/lessons/shared/player.js";
+import { createScene } from "/loopjs-explained/lessons/runtime/scene.js";
+startLesson({ base: "/loopjs-explained/lessons/runtime/", createScene }).catch((e) => { document.body.textContent = e.message; throw e; });
+</script>
+</body>
+</html>
