@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We hid the answers from our AI</title><meta name="description" content="We switched off parts of an AI agent one at a time. Hiding every result barely mattered, and giving it more information made it worse.">
+<link rel="canonical" href="https://weolopez.github.io/loopjs-explained/posts/we-hid-the-answers-from-our-ai/"><link rel="stylesheet" href="/loopjs-explained/style.css"><link rel="alternate" type="application/rss+xml" title="LoopJS, explained" href="/loopjs-explained/feed.xml">
+<meta property="og:title" content="We hid the answers from our AI"><meta property="og:description" content="We switched off parts of an AI agent one at a time. Hiding every result barely mattered, and giving it more information made it worse."><meta property="og:type" content="article"><meta property="og:url" content="https://weolopez.github.io/loopjs-explained/posts/we-hid-the-answers-from-our-ai/"><meta property="og:image" content="https://weolopez.github.io/loopjs-explained/posts/we-hid-the-answers-from-our-ai/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+</head><body class=""><header class="site"><a href="/loopjs-explained/">LoopJS, explained</a><nav><a href="https://www.youtube.com/@weolopez">YouTube</a> <a href="/loopjs-explained/feed.xml">RSS</a></nav></header>
+<main><article><h1>We hid the answers from our AI</h1><p class="lead">We switched off parts of an AI agent one at a time. Hiding every result barely mattered, and giving it more information made it worse.</p><p class="date">December 22, 2026</p><p>An AI agent is a model plus the program around it. That program, the <strong>harness</strong>, runs the model's code, checks it, and reports back. It is easy to keep adding things to a harness, and hard to know which ones help.</p>
+<p>So we removed them one at a time. <strong>Our small model needed a second turn, and hardly used anything else.</strong> When we hid every result from it, it still passed 6 tasks instead of 7.</p>
+<iframe class="frame" src="https://www.youtube-nocookie.com/embed/NBIrplKsGmQ" title="We hid the answers from our AI (video)" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<h2>The loop</h2>
+<p>LoopJS is a small model that does jobs on web pages. Our harness, Crucible, runs this loop:</p>
+<pre><code class="language-python">for turn in range(4):
+    code = model(messages)
+    if not code:
+        break
+    result = page.run(code)
+    messages.append(result)
+</code></pre>
+<p>The test has 30 tasks: adding up invoices, summarizing stored lists, fixing small bugs, and a few written to be unlike its training. Each has a fixed check. The model always picks its most likely next word, so the same setup gives the same result. We ran the unchanged version twice, and all 30 matched word for word.</p>
+<h2>Results</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What we changed</th>
+<th>Passed</th>
+<th>Tasks gained</th>
+<th>Tasks lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing</td>
+<td>7 of 30</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Only one turn</td>
+<td>0 of 30</td>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr>
+<td>All feedback replaced by "done"</td>
+<td>6 of 30</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Error text hidden</td>
+<td>7 of 30</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Page and stored data added to the request</td>
+<td>4 of 30</td>
+<td>2</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="learn-1.jpg" alt="One row per version, one tile per task. Orange tiles changed from pass to fail." width="1280" height="720" loading="lazy"><figcaption>One row per version, one tile per task. Orange tiles changed from pass to fail.</figcaption></figure>
+
+<p>The one-turn result has a simple cause. On its first turn, the model usually only looks around: it changed something in just 5 of 30 tasks.</p>
+<h2>How can it work blindfolded?</h2>
+<p>In one task, the model had to add up paid invoices for one region. Blindfolded, it wrote exactly the same code as before, and saved the right answer: 1 invoice, $480. It was probably trained on many tasks like this.</p>
+<p>Then it wrote its report: "Computed 5 paid invoices totaling $1234". It had never seen the result, so it made one up. If we had only read the reports, we would have called that a failure. If we had only checked the saved data, we would have missed that the report was false. <strong>Check what an agent did and what it says, separately.</strong></p>
+<figure><img src="blind-4.jpg" alt="The saved result was right. The report was invented." width="1280" height="720" loading="lazy"><figcaption>The saved result was right. The report was invented.</figcaption></figure>
+
+<p>Blindfolding did break the tasks that need reading. In one, the name of the place to save a report is written in a guide. The blindfolded model saved it under a name it made up.</p>
+<h2>Errors never helped</h2>
+<p>In the normal run, 13 tasks hit at least one error. None of them ended in a pass. The same was true of every version we ran, including the full-size model, where 15 tasks hit an error.</p>
+<p>In the clearest case, the model asked for a guide that does not exist, got "Skill not found", and sent the same code again.</p>
+<p>This doesn't mean error messages are useless. In the SWE-agent paper, checking code after every edit took an agent built on GPT-4 Turbo from 15.0% to 18.0%. Our model may be too small, or may have seen too few examples of recovering from a mistake. We can't tell which from this test.</p>
+<h2>What this can't show</h2>
+<ul>
+<li>Thirty tasks is a small test. A gap of one or two passes could be chance. Going from 7 to 0 is harder to explain that way.</li>
+<li>We changed one thing at a time, so we don't know how the parts work together.</li>
+<li>"Page added to the request" was one simple format. A better one might help.</li>
+</ul>
+<p>Removing parts to see what matters is called an <strong>ablation</strong>. For us, it changed the plan: training the model to recover from errors looks more useful than writing better error messages.</p>
+<h2>Try it</h2>
+<div class="live" style="background-image:url(cover.jpg)"><button type="button" data-src="/loopjs-explained/lessons/crucible/">Open the live 3D version</button></div>
+
+<p>The notes we give the model had a similar problem: <a href="../our-ai-improved-itself-nothing-changed/">Our AI improved itself. Nothing changed.</a></p>
+<h2>Research</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>. Yang et al., 2025.</li>
+<li><a href="https://arxiv.org/abs/2405.15793">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>. Yang et al., 2024.</li>
+</ul><p class="next">Next: <a href="/loopjs-explained/posts/our-ai-improved-itself-nothing-changed/">Our AI improved itself. Nothing changed.</a></p></article><script>document.querySelectorAll(".live button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="Live 3D lesson";f.allow="autoplay";b.replaceWith(f)})</script></main><footer>Made by Mauricio Lopez with help from an AI assistant. The numbers come from recordings of the model.</footer></body></html>

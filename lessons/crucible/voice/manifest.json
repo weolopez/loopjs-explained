@@ -1,0 +1,165 @@
+{
+ "engine": "Kokoro-82M v1.0",
+ "lines": {
+  "work-1": {
+   "text": "Here is a small AI model doing a job on a web page. It writes a bit of code. The page runs it, and the result comes back.",
+   "spoken": "Here is a small AI model doing a job on a web page. It writes a bit of code. The page runs it, and the result comes back.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "work-1.mp3",
+   "seconds": 8.213
+  },
+  "work-2": {
+   "text": "Then the model reads the result, and writes the next bit. The program in the middle, that runs the code and reports back, is called a harness.",
+   "spoken": "Then the model reads the result, and writes the next bit. The program in the middle, that runs the code and reports back, is called a harness.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "work-2.mp3",
+   "seconds": 8.384
+  },
+  "work-3": {
+   "text": "Our model is called LoopJS. Our harness is called Crucible. The model is small and makes a lot of mistakes. So, which parts of the harness help it most?",
+   "spoken": "Our model is called Loop JS. Our harness is called Crucible. The model is small and makes a lot of mistakes. So, which parts of the harness help it most?",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "work-3.mp3",
+   "seconds": 9.899
+  },
+  "test-1": {
+   "text": "To find out, we used thirty small tasks. Add up invoices. Sum up a list. Fix a bug. Each one is a strict pass or fail.",
+   "spoken": "To find out, we used thirty small tasks. Add up invoices. Sum up a list. Fix a bug. Each one is a strict pass or fail.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-1.mp3",
+   "seconds": 8.277
+  },
+  "test-2": {
+   "text": "With everything switched on, the model passed seven of the thirty.",
+   "spoken": "With everything switched on, the model passed seven of the thirty.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-2.mp3",
+   "seconds": 3.477
+  },
+  "test-3": {
+   "text": "Then we changed one part at a time, and ran all thirty again. When nothing changes, this test gives exactly the same result. So any difference comes from the part we changed.",
+   "spoken": "Then we changed one part at a time, and ran all thirty again. When nothing changes, this test gives exactly the same result. So any difference comes from the part we changed.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "test-3.mp3",
+   "seconds": 11.093
+  },
+  "turn-1": {
+   "text": "First, turns. The model normally gets up to four. We gave it one.",
+   "spoken": "First, turns. The model normally gets up to four. We gave it one.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "turn-1.mp3",
+   "seconds": 4.181
+  },
+  "turn-2": {
+   "text": "It passed nothing. On its first turn, this model usually just looks around. It needs a second turn to do the work.",
+   "spoken": "It passed nothing. On its first turn, this model usually just looks around. It needs a second turn to do the work.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "turn-2.mp3",
+   "seconds": 6.955
+  },
+  "blind-1": {
+   "text": "Next, feedback. We hid everything the page sent back. Whatever happened, the model saw one word. Done.",
+   "spoken": "Next, feedback. We hid everything the page sent back. Whatever happened, the model saw one word. Done.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "blind-1.mp3",
+   "seconds": 6.187
+  },
+  "blind-2": {
+   "text": "That sounds like a disaster. But it still passed six.",
+   "spoken": "That sounds like a disaster. But it still passed six.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "blind-2.mp3",
+   "seconds": 3.072
+  },
+  "blind-3": {
+   "text": "How? Look at this task. The model wrote the right code without seeing the page's answer. It was probably trained on many tasks like this one. And the code saved the right result: one invoice, four hundred eighty dollars.",
+   "spoken": "How? Look at this task. The model wrote the right code without seeing the page's answer. It was probably trained on many tasks like this one. And the code saved the right result: one invoice, four hundred eighty dollars.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "blind-3.mp3",
+   "seconds": 13.611
+  },
+  "blind-4": {
+   "text": "But the model never saw that result. So in its report, it made one up. Five invoices, one thousand two hundred thirty four dollars.",
+   "spoken": "But the model never saw that result. So in its report, it made one up. Five invoices, one thousand two hundred thirty four dollars.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "blind-4.mp3",
+   "seconds": 8.491
+  },
+  "blind-5": {
+   "text": "And some tasks can't be done from habit. Here, it has to read where to save a report. Blindfolded, it guessed a place, and failed.",
+   "spoken": "And some tasks can't be done from habit. Here, it has to read where to save a report. Blindfolded, it guessed a place, and failed.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "blind-5.mp3",
+   "seconds": 8.256
+  },
+  "error-1": {
+   "text": "What about error messages? This time we hid only the error text, so the model just knew that something went wrong. The score did not move. Seven.",
+   "spoken": "What about error messages? This time we hid only the error text, so the model just knew that something went wrong. The score did not move. Seven.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "error-1.mp3",
+   "seconds": 9.024
+  },
+  "error-2": {
+   "text": "In the normal run, thirteen tasks hit an error. The model did not rescue a single one. Here it asks for a file that does not exist. It gets an error. And it sends the same code again.",
+   "spoken": "In the normal run, thirteen tasks hit an error. The model did not rescue a single one. Here it asks for a file that does not exist. It gets an error. And it sends the same code again.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "error-2.mp3",
+   "seconds": 11.797
+  },
+  "error-3": {
+   "text": "Stronger models can use this kind of help. In the SWE-agent paper, checking the code after every edit took an agent built on GPT-4 from fifteen percent to eighteen.",
+   "spoken": "Stronger models can use this kind of help. In the swee agent paper, checking the code after every edit took an agent built on G P T four from fifteen percent to eighteen.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "error-3.mp3",
+   "seconds": 11.157
+  },
+  "more-1": {
+   "text": "So maybe it needs more information. We put the page, and the saved data, right into the request.",
+   "spoken": "So maybe it needs more information. We put the page, and the saved data, right into the request.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "more-1.mp3",
+   "seconds": 5.845
+  },
+  "more-2": {
+   "text": "The score dropped to four. More information was not more help. Maybe the request no longer looked like the ones it was trained on.",
+   "spoken": "The score dropped to four. More information was not more help. Maybe the request no longer looked like the ones it was trained on.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "more-2.mp3",
+   "seconds": 7.446
+  },
+  "learn-1": {
+   "text": "For this model, a second turn mattered most. Telling it more did little, or made things worse. It is one model, and only thirty tasks, so other models may differ.",
+   "spoken": "For this model, a second turn mattered most. Telling it more did little, or made things worse. It is one model, and only thirty tasks, so other models may differ.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-1.mp3",
+   "seconds": 9.941
+  },
+  "learn-2": {
+   "text": "Taking parts away to see what matters is called an ablation. So before you add something to your system, take something out, and see what happens. The paper is here, and in the description.",
+   "spoken": "Taking parts away to see what matters is called an ablation. So before you add something to your system, take something out, and see what happens. The paper is here, and in the description.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "learn-2.mp3",
+   "seconds": 11.072
+  }
+ }
+}

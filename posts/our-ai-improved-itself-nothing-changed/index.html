@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our AI improved itself. Nothing changed.</title><meta name="description" content="Our self-improvement log showed three wins. The real model had never been tested. Here is how we found out, and the one win that was real.">
+<link rel="canonical" href="https://weolopez.github.io/loopjs-explained/posts/our-ai-improved-itself-nothing-changed/"><link rel="stylesheet" href="/loopjs-explained/style.css"><link rel="alternate" type="application/rss+xml" title="LoopJS, explained" href="/loopjs-explained/feed.xml">
+<meta property="og:title" content="Our AI improved itself. Nothing changed."><meta property="og:description" content="Our self-improvement log showed three wins. The real model had never been tested. Here is how we found out, and the one win that was real."><meta property="og:type" content="article"><meta property="og:url" content="https://weolopez.github.io/loopjs-explained/posts/our-ai-improved-itself-nothing-changed/"><meta property="og:image" content="https://weolopez.github.io/loopjs-explained/posts/our-ai-improved-itself-nothing-changed/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+</head><body class=""><header class="site"><a href="/loopjs-explained/">LoopJS, explained</a><nav><a href="https://www.youtube.com/@weolopez">YouTube</a> <a href="/loopjs-explained/feed.xml">RSS</a></nav></header>
+<main><article><h1>Our AI improved itself. Nothing changed.</h1><p class="lead">Our self-improvement log showed three wins. The real model had never been tested. Here is how we found out, and the one win that was real.</p><p class="date">December 22, 2026</p><p>We built a small system that improves our AI model step by step. It tries a change, tests it, and keeps it only if the score goes up. We named it <strong>Ratchet</strong>, after the wheel that can't slip back.</p>
+<p>Its log began with three wins in a row. <strong>None of them had been tested on the real model.</strong> When we ran a fair test, erasing all that work changed nothing.</p>
+<iframe class="frame" src="https://www.youtube-nocookie.com/embed/Frp-3rTJxms" title="Our AI improved itself. Nothing changed. (video)" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<h2>Three wins</h2>
+<p>LoopJS, our small model for web page jobs, had failed three tasks. So each kind of job got a page of notes, such as "read cells with <code>row.cells[i]</code>, never <code>row.cellAt()</code>". Ratchet tested each page:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Change in score, according to the log</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add up invoices</td>
+<td>+1.00</td>
+<td>kept</td>
+</tr>
+<tr>
+<td>Summarize a task list</td>
+<td>+1.00</td>
+<td>kept</td>
+</tr>
+<tr>
+<td>Fix a small bug</td>
+<td>+0.67</td>
+<td>kept</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then the real model tried the same three jobs in a browser with the notes in place. It failed all three.</p>
+<h2>The stand-in</h2>
+<p>The test had a script in the model's place. Simplified:</p>
+<pre><code class="language-python">def fake_model(note):
+    if MARKER in note:
+        return RIGHT_CODE
+    return WRONG_CODE
+</code></pre>
+<p>This was not hidden. The script's own description says what it is, and it is a fair way to check that the machinery works. The mistake was reading its log as if it were about the AI.</p>
+<p>A 2026 paper describes a related trap: agents that write their own tests can keep passing them while they get worse at the real job. It suggests a sealed check that the agent can't see or change.</p>
+<h2>A fair test</h2>
+<p>We used 30 tasks, checks fixed in advance, and the real model in a browser.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>With the notes</td>
+<td>7 of 30</td>
+</tr>
+<tr>
+<td>Notes erased</td>
+<td>7 of 30, the same seven</td>
+</tr>
+<tr>
+<td>Notes pasted into the request</td>
+<td>6 of 30</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the notes erased, 29 of 30 runs were the same, word for word.</p>
+<figure><img src="fair-3.jpg" alt="With and without notes: 29 of 30 runs were identical." width="1280" height="720" loading="lazy"><figcaption>With and without notes: 29 of 30 runs were identical.</figcaption></figure>
+
+<p>The reason is almost funny. The model has to ask for its notes, and it rarely does. 24 tasks had a note, and it opened 6. It never opened the ones for invoices or task lists. Larger models have this habit too. The OpenSkillEval study found that agents read the guide they were given in only about 48% of cases.</p>
+<p>Pasting the notes into the request did have an effect: three failed tasks passed, and four that had passed failed. In one of those, the model misread the advice about copying a name from a guide, wrote code that crashed, and tried nearly the same code four times.</p>
+<h2>The win that was real</h2>
+<p>One later entry held up. It stores part of the model with 8 bits per number instead of 4. On the 30 tasks, the older version passes 1 and the newer one 5. (The two versions also round numbers in slightly different ways, so we can't credit the extra bits alone. <a href="../compressing-an-ai-until-it-broke/">We looked at that here</a>.)</p>
+<p>That entry had been tested on the real model from the start.</p>
+<figure><img src="real-2.jpg" alt="Before and after the change that held up." width="1280" height="720" loading="lazy"><figcaption>Before and after the change that held up.</figcaption></figure>
+
+<h2>What we changed</h2>
+<p>New entries in the log now record what was tested: the live model, the model outside the browser, or a stand-in. We marked the first three as wrong, and left them in place. A change now needs three things:</p>
+<ol>
+<li>The real model in the test.</li>
+<li>Tasks that nobody tuned it on.</li>
+<li>A run without the change, to compare.</li>
+</ol>
+<h2>What this can't show</h2>
+<p>Thirty tasks can't tell 7 from 6. The notes may help a different model, or one trained to open them. And we wrote the notes for the tasks where the model had failed, which may not suit these thirty.</p>
+<h2>Try it</h2>
+<div class="live" style="background-image:url(cover.jpg)"><button type="button" data-src="/loopjs-explained/lessons/ratchet/">Open the live 3D version</button></div>
+
+<p>We used the same 30 tasks to find out <a href="../we-hid-the-answers-from-our-ai/">which parts of the harness matter</a>.</p>
+<h2>Research</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>. Yang et al., 2025.</li>
+<li><a href="https://arxiv.org/abs/2607.24300">Self-Authored Verification Is Unreliable in Heuristic Self-Improving Agents</a>. Guo et al., 2026.</li>
+<li><a href="https://arxiv.org/abs/2605.23657">OpenSkillEval: Automatically Auditing the Open Skill Ecosystem for LLM Agents</a>. Ying et al., 2026.</li>
+</ul><p class="next">Next: <a href="/loopjs-explained/posts/how-an-ai-writes-one-word/">How an AI writes one word of code</a></p></article><script>document.querySelectorAll(".live button").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="Live 3D lesson";f.allow="autoplay";b.replaceWith(f)})</script></main><footer>Made by Mauricio Lopez with help from an AI assistant. The numbers come from recordings of the model.</footer></body></html>

@@ -1,0 +1,229 @@
+{
+  "title": "Our AI improved itself. Nothing changed.",
+  "audience": "An undergraduate computer science student who knows functions, loops and arrays, and no machine learning",
+  "wordsPerMinute": 145,
+  "pronounce": {
+    "LoopJS": "Loop JS"
+  },
+  "references": {
+    "seal": {
+      "short": "SEAL",
+      "title": "Self-Authored Verification Is Unreliable in Heuristic Self-Improving Agents",
+      "authors": "Guo et al.",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2607.24300"
+    },
+    "openskill": {
+      "short": "OpenSkillEval",
+      "title": "OpenSkillEval: Automatically Auditing the Open Skill Ecosystem for LLM Agents",
+      "authors": "Ying et al.",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2605.23657"
+    }
+  },
+  "codeBlocks": {
+    "ratchet": [
+      "while True:",
+      "    change = suggest_a_fix()",
+      "    if score(change) > score(now):",
+      "        keep(change)",
+      "    else:",
+      "        throw_away(change)"
+    ],
+    "standin": [
+      "def fake_model(note):",
+      "    if MARKER in note:",
+      "        return RIGHT_CODE",
+      "    return WRONG_CODE"
+    ]
+  },
+  "lines": [
+    {
+      "id": "idea-1",
+      "chapter": "The idea",
+      "text": "This wheel is a ratchet. It can turn forward, but it can't slip back.",
+      "visual": "gear",
+      "turns": 3
+    },
+    {
+      "id": "idea-2",
+      "chapter": "The idea",
+      "text": "Now imagine software like that. An AI system makes a mistake, tries a change, and tests it. If the score goes up, the change stays. If not, it goes in the trash.",
+      "visual": "gear",
+      "turns": 3,
+      "code": "ratchet",
+      "highlight": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "idea-3",
+      "chapter": "The idea",
+      "text": "Do that over and over, and it should only get better. This is called recursive self improvement. We built a small version, and named it Ratchet.",
+      "visual": "gear",
+      "turns": 5,
+      "code": "ratchet",
+      "highlight": [
+        0
+      ]
+    },
+    {
+      "id": "wins-1",
+      "chapter": "Three wins",
+      "text": "Our model, LoopJS, does small jobs on web pages. It had failed three of them. So it got a page of notes for each kind of job, with advice.",
+      "visual": "note"
+    },
+    {
+      "id": "wins-2",
+      "chapter": "Three wins",
+      "text": "The log looked great. Three sets of notes, three better scores, all three kept.",
+      "visual": "log"
+    },
+    {
+      "id": "wins-3",
+      "chapter": "Three wins",
+      "text": "Then the real model tried the same three jobs, with the notes in place. It failed all three.",
+      "visual": "log",
+      "live": true
+    },
+    {
+      "id": "fake-1",
+      "chapter": "The stand-in",
+      "text": "How can that be? We read the test again. The model was not in it.",
+      "visual": "standin"
+    },
+    {
+      "id": "fake-2",
+      "chapter": "The stand-in",
+      "text": "A short script was standing in for the model. If the notes contained a special marker, the script gave the right answer. If not, it gave a wrong one.",
+      "visual": "standin",
+      "code": "standin",
+      "highlight": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "fake-3",
+      "chapter": "The stand-in",
+      "text": "That is fine for checking that the machinery works. But it says nothing about the AI.",
+      "visual": "standin",
+      "code": "standin",
+      "highlight": []
+    },
+    {
+      "id": "fake-4",
+      "chapter": "The stand-in",
+      "text": "A 2026 paper warns about something similar. When AI agents write their own tests, they can keep passing them, and still get worse at the real job.",
+      "visual": "drift",
+      "cite": "seal"
+    },
+    {
+      "id": "fair-1",
+      "chapter": "A fair test",
+      "text": "So we ran a fair test. The real model, thirty tasks, and checks that were fixed in advance. With the notes, it passed seven.",
+      "visual": "scores",
+      "rows": [
+        "control"
+      ]
+    },
+    {
+      "id": "fair-2",
+      "chapter": "A fair test",
+      "text": "Then we erased the notes. It passed seven. The same seven.",
+      "visual": "scores",
+      "rows": [
+        "control",
+        "notes_blank"
+      ]
+    },
+    {
+      "id": "fair-3",
+      "chapter": "A fair test",
+      "text": "In fact, in twenty nine of the thirty tasks, the model wrote exactly the same words. The notes had changed almost nothing.",
+      "visual": "same"
+    },
+    {
+      "id": "fair-4",
+      "chapter": "A fair test",
+      "text": "Here is why. The notes sit in a drawer, and the model has to ask for them. Twenty four tasks had a note. It opened six.",
+      "visual": "drawer"
+    },
+    {
+      "id": "fair-5",
+      "chapter": "A fair test",
+      "text": "Bigger models do this too. One study found that AI agents read the guide they were given in only about half of the cases.",
+      "visual": "drawer",
+      "settled": true,
+      "cite": "openskill"
+    },
+    {
+      "id": "hand-1",
+      "chapter": "In plain sight",
+      "text": "So we put each note right into the request, where the model could not miss it.",
+      "visual": "note",
+      "hand": true
+    },
+    {
+      "id": "hand-2",
+      "chapter": "In plain sight",
+      "text": "Now the notes did something. Three failed tasks passed. But four that used to pass now failed. Seven became six.",
+      "visual": "scores",
+      "rows": [
+        "control",
+        "notes_blank",
+        "notes_in_prompt"
+      ]
+    },
+    {
+      "id": "hand-3",
+      "chapter": "In plain sight",
+      "text": "A working ratchet would throw that change away.",
+      "visual": "gear",
+      "turns": 0,
+      "slip": true
+    },
+    {
+      "id": "real-1",
+      "chapter": "What was real",
+      "text": "Did anything in the log hold up? Yes. One entry changed how the model itself is stored. It keeps some of its numbers more precisely.",
+      "visual": "scores",
+      "rows": [
+        "all_4bit"
+      ]
+    },
+    {
+      "id": "real-2",
+      "chapter": "What was real",
+      "text": "On the thirty tasks, the old version passed one. The new version passed five.",
+      "visual": "scores",
+      "rows": [
+        "all_4bit",
+        "unfused"
+      ]
+    },
+    {
+      "id": "real-3",
+      "chapter": "What was real",
+      "text": "What made that entry different? It had been tested on the real model from the start.",
+      "visual": "gear",
+      "turns": 1
+    },
+    {
+      "id": "real-4",
+      "chapter": "What was real",
+      "text": "So a ratchet needs three things. The real model in the test. Tasks that nobody tuned it on. And a run without the change, to compare.",
+      "visual": "needs"
+    },
+    {
+      "id": "real-5",
+      "chapter": "What was real",
+      "text": "Without those, it still clicks. It just doesn't go anywhere. The papers are here, and in the description.",
+      "visual": "blank",
+      "sources": true,
+      "hold": 6
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+ "engine": "Kokoro-82M v1.0",
+ "lines": {
+  "idea-1": {
+   "text": "This wheel is a ratchet. It can turn forward, but it can't slip back.",
+   "spoken": "This wheel is a ratchet. It can turn forward, but it can't slip back.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "idea-1.mp3",
+   "seconds": 3.968
+  },
+  "idea-2": {
+   "text": "Now imagine software like that. An AI system makes a mistake, tries a change, and tests it. If the score goes up, the change stays. If not, it goes in the trash.",
+   "spoken": "Now imagine software like that. An AI system makes a mistake, tries a change, and tests it. If the score goes up, the change stays. If not, it goes in the trash.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "idea-2.mp3",
+   "seconds": 11.093
+  },
+  "idea-3": {
+   "text": "Do that over and over, and it should only get better. This is called recursive self improvement. We built a small version, and named it Ratchet.",
+   "spoken": "Do that over and over, and it should only get better. This is called recursive self improvement. We built a small version, and named it Ratchet.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "idea-3.mp3",
+   "seconds": 8.64
+  },
+  "wins-1": {
+   "text": "Our model, LoopJS, does small jobs on web pages. It had failed three of them. So it got a page of notes for each kind of job, with advice.",
+   "spoken": "Our model, Loop JS, does small jobs on web pages. It had failed three of them. So it got a page of notes for each kind of job, with advice.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "wins-1.mp3",
+   "seconds": 9.109
+  },
+  "wins-2": {
+   "text": "The log looked great. Three sets of notes, three better scores, all three kept.",
+   "spoken": "The log looked great. Three sets of notes, three better scores, all three kept.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "wins-2.mp3",
+   "seconds": 4.736
+  },
+  "wins-3": {
+   "text": "Then the real model tried the same three jobs, with the notes in place. It failed all three.",
+   "spoken": "Then the real model tried the same three jobs, with the notes in place. It failed all three.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "wins-3.mp3",
+   "seconds": 5.696
+  },
+  "fake-1": {
+   "text": "How can that be? We read the test again. The model was not in it.",
+   "spoken": "How can that be? We read the test again. The model was not in it.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fake-1.mp3",
+   "seconds": 3.712
+  },
+  "fake-2": {
+   "text": "A short script was standing in for the model. If the notes contained a special marker, the script gave the right answer. If not, it gave a wrong one.",
+   "spoken": "A short script was standing in for the model. If the notes contained a special marker, the script gave the right answer. If not, it gave a wrong one.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fake-2.mp3",
+   "seconds": 9.067
+  },
+  "fake-3": {
+   "text": "That is fine for checking that the machinery works. But it says nothing about the AI.",
+   "spoken": "That is fine for checking that the machinery works. But it says nothing about the AI.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fake-3.mp3",
+   "seconds": 4.886
+  },
+  "fake-4": {
+   "text": "A 2026 paper warns about something similar. When AI agents write their own tests, they can keep passing them, and still get worse at the real job.",
+   "spoken": "A 2026 paper warns about something similar. When AI agents write their own tests, they can keep passing them, and still get worse at the real job.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fake-4.mp3",
+   "seconds": 10.219
+  },
+  "fair-1": {
+   "text": "So we ran a fair test. The real model, thirty tasks, and checks that were fixed in advance. With the notes, it passed seven.",
+   "spoken": "So we ran a fair test. The real model, thirty tasks, and checks that were fixed in advance. With the notes, it passed seven.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fair-1.mp3",
+   "seconds": 7.467
+  },
+  "fair-2": {
+   "text": "Then we erased the notes. It passed seven. The same seven.",
+   "spoken": "Then we erased the notes. It passed seven. The same seven.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fair-2.mp3",
+   "seconds": 3.584
+  },
+  "fair-3": {
+   "text": "In fact, in twenty nine of the thirty tasks, the model wrote exactly the same words. The notes had changed almost nothing.",
+   "spoken": "In fact, in twenty nine of the thirty tasks, the model wrote exactly the same words. The notes had changed almost nothing.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fair-3.mp3",
+   "seconds": 7.723
+  },
+  "fair-4": {
+   "text": "Here is why. The notes sit in a drawer, and the model has to ask for them. Twenty four tasks had a note. It opened six.",
+   "spoken": "Here is why. The notes sit in a drawer, and the model has to ask for them. Twenty four tasks had a note. It opened six.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fair-4.mp3",
+   "seconds": 7.595
+  },
+  "fair-5": {
+   "text": "Bigger models do this too. One study found that AI agents read the guide they were given in only about half of the cases.",
+   "spoken": "Bigger models do this too. One study found that AI agents read the guide they were given in only about half of the cases.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "fair-5.mp3",
+   "seconds": 7.808
+  },
+  "hand-1": {
+   "text": "So we put each note right into the request, where the model could not miss it.",
+   "spoken": "So we put each note right into the request, where the model could not miss it.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "hand-1.mp3",
+   "seconds": 4.224
+  },
+  "hand-2": {
+   "text": "Now the notes did something. Three failed tasks passed. But four that used to pass now failed. Seven became six.",
+   "spoken": "Now the notes did something. Three failed tasks passed. But four that used to pass now failed. Seven became six.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "hand-2.mp3",
+   "seconds": 7.531
+  },
+  "hand-3": {
+   "text": "A working ratchet would throw that change away.",
+   "spoken": "A working ratchet would throw that change away.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "hand-3.mp3",
+   "seconds": 2.603
+  },
+  "real-1": {
+   "text": "Did anything in the log hold up? Yes. One entry changed how the model itself is stored. It keeps some of its numbers more precisely.",
+   "spoken": "Did anything in the log hold up? Yes. One entry changed how the model itself is stored. It keeps some of its numbers more precisely.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "real-1.mp3",
+   "seconds": 8.448
+  },
+  "real-2": {
+   "text": "On the thirty tasks, the old version passed one. The new version passed five.",
+   "spoken": "On the thirty tasks, the old version passed one. The new version passed five.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "real-2.mp3",
+   "seconds": 4.523
+  },
+  "real-3": {
+   "text": "What made that entry different? It had been tested on the real model from the start.",
+   "spoken": "What made that entry different? It had been tested on the real model from the start.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "real-3.mp3",
+   "seconds": 4.757
+  },
+  "real-4": {
+   "text": "So a ratchet needs three things. The real model in the test. Tasks that nobody tuned it on. And a run without the change, to compare.",
+   "spoken": "So a ratchet needs three things. The real model in the test. Tasks that nobody tuned it on. And a run without the change, to compare.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "real-4.mp3",
+   "seconds": 8.405
+  },
+  "real-5": {
+   "text": "Without those, it still clicks. It just doesn't go anywhere. The papers are here, and in the description.",
+   "spoken": "Without those, it still clicks. It just doesn't go anywhere. The papers are here, and in the description.",
+   "voice": "af_heart",
+   "speed": 0.95,
+   "file": "real-5.mp3",
+   "seconds": 6.016
+  }
+ }
+}

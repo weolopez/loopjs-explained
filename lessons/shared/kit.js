@@ -116,7 +116,7 @@ export function createKit({ canvas, card }, groupNames) {
 export function createScores(kit, group) {
   const MAX = 6, W = 0.5, rowsOut = Array.from({ length: MAX }, () => ({ name: kit.makeText(group), count: kit.makeText(group), tiles: Array.from({ length: 30 }, () => kit.makeBox(group)) }));
   return (rows, u, { settled = false } = {}) => {
-    const n = rows.length, gap = n === 1 ? 0 : Math.min(2.5, 9.4 / n), first = ((n - 1) * gap) / 2 + 0.1;
+    const n = rows.length, gap = n === 1 ? 0 : Math.min(2.5, 8.6 / n), first = ((n - 1) * gap) / 2 + 0.1;
     rowsOut.forEach((r, k) => {
       const row = rows[k], y = first - k * gap, last = k === n - 1 && !settled;
       r.name(row?.name ?? "", -8.6, y + 0.72, 0.62, { left: true, color: last || n === 1 ? INK.text : INK.muted });
@@ -126,7 +126,7 @@ export function createScores(kit, group) {
         t(-8.35 + i * W, y, 0.42 * on, (ok ? 0.8 : 0.5) * on, { color: ok ? C.teal : changed ? C.orange : C.plain, d: ok ? 0.9 : 0.3 });
       });
     });
-    kit.look(0.7, -0.4, 26, 1.2, 1.4);
+    kit.look(0.7, n > 3 ? 0.15 : -0.4, n > 3 ? 28 : 25, 1.2, 1.4);
   };
 }
 

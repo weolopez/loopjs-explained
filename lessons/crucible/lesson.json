@@ -1,0 +1,216 @@
+{
+  "title": "We hid the answers from our AI",
+  "audience": "An undergraduate computer science student who knows functions, loops and arrays, and no machine learning",
+  "wordsPerMinute": 145,
+  "pronounce": {
+    "LoopJS": "Loop JS",
+    "SWE-agent": "swee agent",
+    "GPT-4": "G P T four"
+  },
+  "references": {
+    "sweagent": {
+      "short": "SWE-agent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "authors": "Yang et al.",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2405.15793"
+    }
+  },
+  "codeBlocks": {
+    "loop": [
+      "for turn in range(4):",
+      "    code = model(messages)",
+      "    if not code: break",
+      "    result = page.run(code)",
+      "    messages.append(result)"
+    ]
+  },
+  "lines": [
+    {
+      "id": "work-1",
+      "chapter": "An AI at work",
+      "text": "Here is a small AI model doing a job on a web page. It writes a bit of code. The page runs it, and the result comes back.",
+      "visual": "loop",
+      "code": "loop",
+      "highlight": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "work-2",
+      "chapter": "An AI at work",
+      "text": "Then the model reads the result, and writes the next bit. The program in the middle, that runs the code and reports back, is called a harness.",
+      "visual": "loop",
+      "harness": true,
+      "code": "loop",
+      "highlight": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "work-3",
+      "chapter": "An AI at work",
+      "text": "Our model is called LoopJS. Our harness is called Crucible. The model is small and makes a lot of mistakes. So, which parts of the harness help it most?",
+      "visual": "loop",
+      "harness": true,
+      "names": true
+    },
+    {
+      "id": "test-1",
+      "chapter": "The test",
+      "text": "To find out, we used thirty small tasks. Add up invoices. Sum up a list. Fix a bug. Each one is a strict pass or fail.",
+      "visual": "tasks"
+    },
+    {
+      "id": "test-2",
+      "chapter": "The test",
+      "text": "With everything switched on, the model passed seven of the thirty.",
+      "visual": "scores",
+      "rows": [
+        "control"
+      ]
+    },
+    {
+      "id": "test-3",
+      "chapter": "The test",
+      "text": "Then we changed one part at a time, and ran all thirty again. When nothing changes, this test gives exactly the same result. So any difference comes from the part we changed.",
+      "visual": "scores",
+      "rows": [
+        "original",
+        "control"
+      ]
+    },
+    {
+      "id": "turn-1",
+      "chapter": "One turn",
+      "text": "First, turns. The model normally gets up to four. We gave it one.",
+      "visual": "loop",
+      "code": "loop",
+      "highlight": [
+        0
+      ],
+      "oneTurn": true
+    },
+    {
+      "id": "turn-2",
+      "chapter": "One turn",
+      "text": "It passed nothing. On its first turn, this model usually just looks around. It needs a second turn to do the work.",
+      "visual": "scores",
+      "rows": [
+        "control",
+        "one_turn"
+      ]
+    },
+    {
+      "id": "blind-1",
+      "chapter": "The blindfold",
+      "text": "Next, feedback. We hid everything the page sent back. Whatever happened, the model saw one word. Done.",
+      "visual": "loop",
+      "blind": true,
+      "code": "loop",
+      "highlight": [
+        4
+      ]
+    },
+    {
+      "id": "blind-2",
+      "chapter": "The blindfold",
+      "text": "That sounds like a disaster. But it still passed six.",
+      "visual": "scores",
+      "rows": [
+        "control",
+        "one_turn",
+        "feedback_none"
+      ]
+    },
+    {
+      "id": "blind-3",
+      "chapter": "The blindfold",
+      "text": "How? Look at this task. The model wrote the right code without seeing the page's answer. It was probably trained on many tasks like this one. And the code saved the right result: one invoice, four hundred eighty dollars.",
+      "visual": "invented",
+      "part": 1
+    },
+    {
+      "id": "blind-4",
+      "chapter": "The blindfold",
+      "text": "But the model never saw that result. So in its report, it made one up. Five invoices, one thousand two hundred thirty four dollars.",
+      "visual": "invented",
+      "part": 2
+    },
+    {
+      "id": "blind-5",
+      "chapter": "The blindfold",
+      "text": "And some tasks can't be done from habit. Here, it has to read where to save a report. Blindfolded, it guessed a place, and failed.",
+      "visual": "place"
+    },
+    {
+      "id": "error-1",
+      "chapter": "Error messages",
+      "text": "What about error messages? This time we hid only the error text, so the model just knew that something went wrong. The score did not move. Seven.",
+      "visual": "scores",
+      "rows": [
+        "control",
+        "one_turn",
+        "feedback_none",
+        "error_text_hidden"
+      ]
+    },
+    {
+      "id": "error-2",
+      "chapter": "Error messages",
+      "text": "In the normal run, thirteen tasks hit an error. The model did not rescue a single one. Here it asks for a file that does not exist. It gets an error. And it sends the same code again.",
+      "visual": "stuck"
+    },
+    {
+      "id": "error-3",
+      "chapter": "Error messages",
+      "text": "Stronger models can use this kind of help. In the SWE-agent paper, checking the code after every edit took an agent built on GPT-4 from fifteen percent to eighteen.",
+      "visual": "strong",
+      "cite": "sweagent"
+    },
+    {
+      "id": "more-1",
+      "chapter": "More help, worse",
+      "text": "So maybe it needs more information. We put the page, and the saved data, right into the request.",
+      "visual": "loop",
+      "extra": true
+    },
+    {
+      "id": "more-2",
+      "chapter": "More help, worse",
+      "text": "The score dropped to four. More information was not more help. Maybe the request no longer looked like the ones it was trained on.",
+      "visual": "scores",
+      "rows": [
+        "control",
+        "one_turn",
+        "feedback_none",
+        "error_text_hidden",
+        "page_in_prompt"
+      ]
+    },
+    {
+      "id": "learn-1",
+      "chapter": "What we learned",
+      "text": "For this model, a second turn mattered most. Telling it more did little, or made things worse. It is one model, and only thirty tasks, so other models may differ.",
+      "visual": "scores",
+      "rows": [
+        "control",
+        "one_turn",
+        "feedback_none",
+        "error_text_hidden",
+        "page_in_prompt"
+      ],
+      "settled": true
+    },
+    {
+      "id": "learn-2",
+      "chapter": "What we learned",
+      "text": "Taking parts away to see what matters is called an ablation. So before you add something to your system, take something out, and see what happens. The paper is here, and in the description.",
+      "visual": "blank",
+      "sources": true,
+      "hold": 6
+    }
+  ]
+}
