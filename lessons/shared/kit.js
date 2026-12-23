@@ -1,5 +1,5 @@
 // Building blocks for lesson scenes. New scenes should start from createKit instead of copying an older scene.
-// Used by web/lessons/squeeze/scene.js. Card styles are in cards.css.
+// Used by squeeze, crucible, ratchet and runtime. Card styles are in cards.css.
 import * as THREE from "three";
 
 export const C = { bg: 0x0b191b, orange: 0xff9166, teal: 0x74e3c9, gold: 0xe6c677, plain: 0x2f5357, plate: 0x3d6a6c, dim: 0x1b3235 };
@@ -109,6 +109,25 @@ export function createKit({ canvas, card }, groupNames) {
     };
   }
   return { THREE, scene, camera, target, groups, makeText, makeBox, look, setCard, lesson };
+}
+
+/** Scores on the sealed 30-task test. One row per run, one tile per task, always in the same column, so changes line up.
+ * put(rows, u, { settled, note }): rows = [{ name, pass: [0 or 1] }]. The last row fills in unless settled. */
+export function createScores(kit, group) {
+  const MAX = 6, W = 0.5, rowsOut = Array.from({ length: MAX }, () => ({ name: kit.makeText(group), count: kit.makeText(group), tiles: Array.from({ length: 30 }, () => kit.makeBox(group)) }));
+  return (rows, u, { settled = false } = {}) => {
+    const n = rows.length, gap = n === 1 ? 0 : Math.min(2.5, 9.4 / n), first = ((n - 1) * gap) / 2 + 0.1;
+    rowsOut.forEach((r, k) => {
+      const row = rows[k], y = first - k * gap, last = k === n - 1 && !settled;
+      r.name(row?.name ?? "", -8.6, y + 0.72, 0.62, { left: true, color: last || n === 1 ? INK.text : INK.muted });
+      r.count(row ? `${row.pass.reduce((a, b) => a + b, 0)} of 30` : "", 7, y, 0.72, { left: true, color: last || n === 1 ? INK.gold : INK.muted, opacity: last ? ramp(u, 0.62, 0.72) : 1 });
+      r.tiles.forEach((t, i) => {
+        const on = row ? (last ? ramp(u, 0.12 + i * 0.016, 0.18 + i * 0.016) : 1) : 0, ok = row?.pass[i], before = rows[0].pass[i], changed = k > 0 && row && ok !== before;
+        t(-8.35 + i * W, y, 0.42 * on, (ok ? 0.8 : 0.5) * on, { color: ok ? C.teal : changed ? C.orange : C.plain, d: ok ? 0.9 : 0.3 });
+      });
+    });
+    kit.look(0.7, -0.4, 26, 1.2, 1.4);
+  };
 }
 
 /** The invoice task most LoopJS lessons use. found: highlight the rows that count. */

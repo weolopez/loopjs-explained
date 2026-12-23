@@ -10,3 +10,5 @@
 #card pre.code.large { font-size: 20px; margin-bottom: 38px; }
 #card .later { visibility: hidden; }
 @media (max-width: 760px) { #card pre.code, #card pre.code.large { font-size: 11.5px; } #card .big, #card .verdict { font-size: 17px; } #card.wide table { font-size: 13px; } }
+#card .slip { display: block; border-left: 4px solid var(--memory); padding: 6px 0 6px 18px; margin: 0 0 22px; font-size: 21px; line-height: 1.5; }
+@media (max-width: 760px) { #card .slip { font-size: 13px; } }
